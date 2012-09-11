@@ -38,7 +38,7 @@ see [[Install|Installation]]
 
 h2. How to use NGM?
 
-see [[Documentation|here]] for the documentation and [[FAQ|here]] for frequently asked questions.
+see [[Documentation|here]] for the documentation and [[FAQ|FAQ]] for frequently asked questions.
 
 h2. Quick start
 
