@@ -1,0 +1,29 @@
+h2. FAQ
+
+Q: Will NextGenMap run on a desktop computer?
+
+A: NextGenMap is able to adapt to the available hardware. Thus is will work on desktop as well as on server machines. If your desktop computer is equipped with a GPU we recommend you to specify the -g/--gpu parameter when running NextGenMap. Please see [[Documentation#General|Parameters/General]] for more details.
+
+Q: Is it possible to use NextGenMap without a GPU?
+
+A: In fact running NextGenMap without a GPU is the default mode. However, the AMD APP SDK has to be installed to run NextGenMap on the CPU. Please see [[Documentation#Hardware & Software requirements|Requirements]] for more information.
+Please note that at the moment --bs-mapping is not supported without a GPU. Support for CPU base --bs-mapping will be added in the future.
+
+Q: Which GPUs are compatible with NextGenMap?
+
+A: NextGenMap requires a CUDA enabled NVidia or an AMD APP enabled ATI GPU. See !URL! for a detailed list.
+
+Q: How can i tell NextGenMap to use my GPU(s)?
+
+A: Use the -g/--gpu parameter. Please see [[Documentation#General|Parameters/General]] for more details.
+
+Q: I have a question/comment/problem/suggestion. Who should I contact?
+
+A: Please contact either fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at
+
+Q: What are the most sensitive settings for NextGenMap?
+
+A: Parameters: ngm --kmer-skip 0 -s 0.0 
+
+With these settings NextGenMap will use all the k-mers present in the genome to build the index. In addition one k-mer match is enough to consider a region on the genome a possible mapping region. Therefore, these settings will *dramatically* increase runtime and only work for small genomes.
+Please note that we don't recommend using these settings.
