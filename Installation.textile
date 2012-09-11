@@ -1,5 +1,3 @@
-h1. Installation
-
 Building NextgenMap consits of two steps. Since NextGenMap uses the MASon library to compute alignments, MASon has to be present on you computer in order to run NextGenMap. Building MASon/NextGenMap was tested on OpenSUSE and Ubuntu.
 
 *Required software for building MASon:*
