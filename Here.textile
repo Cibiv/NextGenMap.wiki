@@ -22,9 +22,11 @@ make
 make install (root required)
 </pre>
 After building you find the compiled libraries in the "mason-trunk/bin" folder.
+
 <pre>
 cd ../../bin
 </pre>
+
 If you don't have the required permissions to install MASon on your system (make install), please add the path to the MASon libs to yout LD_LIBRARY_PATH:
 <pre>
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:`pwd`
