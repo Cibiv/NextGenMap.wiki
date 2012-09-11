@@ -1,0 +1,75 @@
+h2. What is NextGenMap (NGM)?
+
+NextGenMap is a flexible and fast read mapping program that is more than twice as fast as BWA while achieving a mapping sensitivity similar to Stampy. NextGenMap uses a memory efficient index structure (hash table) to store the positions of all 13-mers present in the reference genome. This index enables a quick identification of potential mapping regions for every read. Unlike other methods, NextGenMap dynamically determines for each read individually how many of the potential mapping regions have to be evaluated by a pairwise sequence alignment. Moreover, NextGenMap uses fast SIMD instructions (SSE) to accelerate the alignment calculations on the CPU. If available NextGenMap calculates the alignments on the GPU (using OpenCL/CUDA) resulting in a runtime reduction of another 20 - 50 %.
+
+Our results show ([[Comparison|see here]]) that NextGenMap using only the CPU is at least twice as fast as BWA. Using the GPU for the alignment calculations increases the speedup to a factor of three.  NextGenMap (GPU) even outperforms Bowtie2 by 10 - 50 % in terms of runtime. More importantly, the number of correctly mapped reads is similar to Stampy, one of the most sensitive methods available.
+
+h2. Download
+
+Source code (NextGenMap): "ngm-src-08_30_2012.tar.bz2":http://www.cibiv.at/software/ngm/NGM/download/ngm-src-08_30_2012.tar.gz
+
+Source code (MASon): "mason-src-08_31_2012.tar.gz":http://www.cibiv.at/software/ngm/mason/download/mason-src-08_31_2012.tar.gz
+
+SVN (account required): svn co https://intern.cibiv.univie.ac.at/svn/ngm/trunk ngm-trunk
+
+h2. Changelog:
+
+* 0.3.1.1: Minor fix to work with gcc 4.5+.
+* 0.3.1: Improved bs-mapping.
+* 0.3.0: New release.
+* 0.2.0: Initial release.
+
+h2. Hardware & Software requirements
+
+| *CPU:*            | SSE enabled 64 bit dual-core (quad-core or more recommended)    |
+| *RAM:*            | 8 GB for human (2 GB for genomes < 500 MBp)              |
+| *GPU (optional):* | CUDA (Nvidia) or ATI Stream Technology (ATI) enabled     |
+| *OS:*             | Linux (OpenSUSE with gcc 4.3.4 or Ubuntu 12.04 with gcc 4.6 recommended)              |
+| *Software:*       |CUDA 3.2 (or higher), 
+AMD Accelerated Parallel Processing SDK 2.5  |
+
+*Important:*
+In order to run NextGenMap on the CPU or on a ATI GPU only the AMD APP SDK is required. Running NextGenMap with a NVidia GPU requires CUDA.
+Please not, if you want to map in bs-mapping mode a NVidia GPU + CUDA is required.
+
+h2. How to build NGM from source?
+
+see [[Install_new|here]]
+see [[Install|here]]
+
+h2. How to use NGM?
+
+see [[Documentation|here]] for the documentation and [[FAQ|here]] for frequently asked questions.
+
+h2. Quick start
+
+Single-end mapping using four CPU threads for the candidate search:
+<pre>
+ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4
+</pre>
+
+
+Single-end mapping using four CPU threads for the candidate search and the GPU for alignment computation:
+<pre>
+ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4 -g
+</pre>
+
+Paired-end mapping using four CPU threads for the candidate search:
+<pre>
+[perl shuffleFQ.pl forward_reads.fq reverse_reads.fq shuffled_reads.fq]
+ngm -q shuffled_reads.fastq -r reference-sequence.fa -o results.sam -t 4 -p
+</pre>
+
+Paired-end mapping using four CPU threads for the candidate search and the GPU for alignment computation:
+<pre>
+[perl shuffleFQ.pl forward_reads.fq reverse_reads.fq shuffled_reads.fq]
+ngm -q shuffled_reads.fastq -r reference-sequence.fa -o results.sam -t 4 -p -g
+</pre>
+
+Index the genome only:
+
+<pre>
+ngm -r reference-sequence.fa
+</pre>
+
+*_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at!_*
