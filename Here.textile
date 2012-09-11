@@ -1,0 +1,59 @@
+h1. Installation
+
+Building NextgenMap consits of two steps. Since NextGenMap uses the MASon library to compute alignments, MASon has to be present on you computer in order to run NextGenMap. Building MASon/NextGenMap was tested on OpenSUSE and Ubuntu.
+
+*Required software for building MASon:*
+build-essentials (gcc, ...)
+cmake
+zlib (Ubuntu: zlib1g-dev)
+AMD-APP SDK (required for normal mapping GPU/CPU)
+cudatoolkit (required for bs-mapping)
+
+h3. Build MASon:
+
+<pre>
+wget http://www.cibiv.at/software/ngm/mason/download/mason-src-08_31_2012.tar.gz
+tar xfvz mason-src-08_31_2012.tar.gz
+cd mason-trunk
+mkdir -p build/release
+cd build/release/
+cmake -DCMAKE_BUILD_TYPE=Release ../..
+make
+make install (root required)
+</pre>
+After building you find the compiled libraries in the "mason-trunk/bin" folder.
+<pre>
+cd ../../bin
+</pre>
+If you don't have the required permissions to install MASon on your system (make install), please add the path to the MASon libs to yout LD_LIBRARY_PATH:
+<pre>
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:`pwd`
+</pre>
+
+h3. Build NGM:
+
+<pre>
+wget http://www.cibiv.at/software/ngm/NGM/download/ngm-src-08_30_2012.tar.gz
+tar xvfz ngm-src-08_30_2012.tar.gz
+cd ngm-trunk
+mkdir -p build/release
+cd build/release/
+cmake -DCMAKE_BUILD_TYPE=Release ../..
+make
+
+cd ../../bin
+./NGM
+</pre>
+
+For BAM support Bamtools (http://sourceforge.net/projects/bamtools/) is required. If bamtools includes/libs are not installed in the default directories (e.g. /user/lib) please add:
+<pre>
+-DCMAKE_PREFIX_PATH=<path to bamtools folder>
+</pre>
+to the camke command.
+
+Example:
+<pre>
+cmake ../../ -DCMAKE_PREFIX_PATH=/software/ngm/src/bamtools/ -DCMAKE_BUILD_TYPE=Release
+</pre>
+
+NGM was tested on openSUSE 11.4 (x86_64) with GCC 4.3.4. and on Ubuntu 12.04 (x86_64) with GCC 4.6.3
