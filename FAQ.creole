@@ -1,4 +1,4 @@
-Q: Will NextGenMap run on a desktop computer?
+**Q: Will NextGenMap run on a desktop computer?**
 
 A: NextGenMap is able to adapt to the available hardware. Thus is will work on desktop as well as on server machines. If your desktop computer is equipped with a GPU we recommend you to specify the -g/--gpu parameter when running NextGenMap. Please see [[Documentation#General|Parameters/General]] for more details.
 
