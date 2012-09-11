@@ -43,23 +43,27 @@ see [[Documentation|here]] for the documentation and [[FAQ|here]] for frequently
 h2. Quick start
 
 Single-end mapping using four CPU threads for the candidate search:
+
 <pre>
 ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4
 </pre>
 
 
 Single-end mapping using four CPU threads for the candidate search and the GPU for alignment computation:
+
 <pre>
 ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4 -g
 </pre>
 
 Paired-end mapping using four CPU threads for the candidate search:
+
 <pre>
 [perl shuffleFQ.pl forward_reads.fq reverse_reads.fq shuffled_reads.fq]
 ngm -q shuffled_reads.fastq -r reference-sequence.fa -o results.sam -t 4 -p
 </pre>
 
 Paired-end mapping using four CPU threads for the candidate search and the GPU for alignment computation:
+
 <pre>
 [perl shuffleFQ.pl forward_reads.fq reverse_reads.fq shuffled_reads.fq]
 ngm -q shuffled_reads.fastq -r reference-sequence.fa -o results.sam -t 4 -p -g
