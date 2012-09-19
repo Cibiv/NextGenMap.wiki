@@ -1,10 +1,5 @@
 *_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at!_*
 
-<p id="C4"></p>
-h2. Chapter4 
-
-fgsdfgs
-
 h1. Command line interface
 
 <pre>
