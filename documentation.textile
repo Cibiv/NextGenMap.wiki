@@ -11,43 +11,43 @@ h3. Input/Output:
 ***
 
 |==-c/--config <path>==| Path to the config file. The config file contains all advanced options. If this parameter is omitted, default values will be used.|
-|-r/ --reference <path> |Path to the reference genome (format: (gzipped) FASTA). NGM will preprocess the reference file if no other option is given.|
-|-q/ --query <path> | Path to the read file. Valid input formats are: (gzipped) FASTA/Q, SAM/BAM. |
-|-p/ --paired | Input data is paired end. (default: off) |
-|-I/ --min-insert-size | The minimum insert size for paired end alignments (default: 0) |
-| -X/ --max-insert-size | The maximum insert size for paired end alignments (default: 1000) |
+|==-r/ --reference <path>== |Path to the reference genome (format: (gzipped) FASTA). NGM will preprocess the reference file if no other option is given.|
+|==-q/ --query <path>== | Path to the read file. Valid input formats are: (gzipped) FASTA/Q, SAM/BAM. |
+|==-p/ --paired== | Input data is paired end. (default: off) |
+|==-I/ --min-insert-size ==| The minimum insert size for paired end alignments (default: 0) |
+|==-X/ --max-insert-size ==| The maximum insert size for paired end alignments (default: 1000) |
 
 h3. Output:
 
-|-o/--output <path> | Path to output file. |
-|-b/--bam | Output BAM instead of SAM. (default: sam)  |
-|--hard-clip | Use hard instead of soft clipping for BAM/SAM output |
-|--silent-clip	| Hard clip reads but don't add clipping information to CIGAR string |
+|==-o/--output <path> ==| Path to output file. |
+|==-b/--bam== | Output BAM instead of SAM. (default: sam)  |
+|==--hard-clip== | Use hard instead of soft clipping for BAM/SAM output |
+|==--silent-clip==| Hard clip reads but don't add clipping information to CIGAR string |
 
 h3. General:
 
-| -t/--threads <int> | Number of candidate search threads |
-| -s/--sensitivity <float> | A value between 0 and 1 that determines which genomic regions are subjected to the alignment, with respect to the region with the highest seed frequency. 
+| ==-t/--threads <int>== | Number of candidate search threads |
+| ==-s/--sensitivity <float> ==| A value between 0 and 1 that determines which genomic regions are subjected to the alignment, with respect to the region with the highest seed frequency. 
 0 means that all possible mapping locations will be evaluated
 1 means that only the best possible mapping location(s) will be evaluated
 Higher values will reduce the runtime but also have a negativ effect on maping sensitivity. 
 (default: estimated from input data) |
-| -i/--min-identity <0-1> | All reads mapped with an identity lower than this threshold will be reported as unmapped (default: disabled) |
-| -R/--min-residues <int> | All reads mapped with lower than <int> residues will be reported as unmapped (default: disabled)) |
-| -g/--gpu [int,...] | Use GPU(s) for alignment computation (GPU Ids are zero-bassed!).
-                                   With -g or --gpu, GPU 0 will be used.
-                                   With -g 1 or --gpu, 1 GPU 1 will be used.
-                                   With -g 0,1 or --gpu, 0,1 GPU 0 and 1 will be used.
-                                If -g/--gpu is ommitted, alignments will be computed on the CPU (not supported for bs-mapping!)|
-| --bs-mapping | Enables bisulfite mapping (For bs-mapping seed-skip will be applied to the reads instead of the reference sequence). |
-| -h/--help | Prints help and aborts program |
+|== -i/--min-identity <0-1> ==| All reads mapped with an identity lower than this threshold will be reported as unmapped (default: disabled) |
+| ==-R/--min-residues <int>== | All reads mapped with lower than <int> residues will be reported as unmapped (default: disabled)) |
+|== -g/--gpu [int,...]== | Use GPU(s) for alignment computation (GPU Ids are ==zero-bassed==!).
+                                   With ==-g or --gpu==, GPU 0 will be used.
+                                   With ==-g 1 or --gpu==, 1 GPU 1 will be used.
+                                   With ==-g 0,1 or --gpu==, 0,1 GPU 0 and 1 will be used.
+                                If ==-g/--gpu== is ommitted, alignments will be computed on the CPU (not supported for bs-mapping!)|
+| ==--bs-mapping== | Enables bisulfite mapping (For bs-mapping seed-skip will be applied to the reads instead of the reference sequence). |
+|== -h/--help== | Prints help and aborts program |
 
 h3. Advanced settings:
 
-| -k/--kmer [10-15] | Seed length in bases. (default: 13) |
-| --kmer-skip <int> | Number of seed to skip when building the lookup table from the reference (default: 2) |
-| -m/mode [0,1] | Alignment mode: 0 = local, 1 = semi-global. (default: 0) |
-| -C/--max-consec-indels <int> | Maximum number of consecutive indels allowed. (default: estimated from input) |
+| ==-k/--kmer [10-15]== | Seed length in bases. (default: 13) |
+| ==--kmer-skip <int>== | Number of seed to skip when building the lookup table from the reference (default: 2) |
+| ==-m/mode [0,1] ==| Alignment mode: 0 = local, 1 = semi-global. (default: 0) |
+| ==-C/--max-consec-indels <int>== | Maximum number of consecutive indels allowed. (default: estimated from input) |
 
 </pre>
 
@@ -166,13 +166,13 @@ For *soft clipping* the SAM file always contains the full unclipped reads. The r
 For *hard clipping* the SAM files contains the clipped reads and in the CIGAR string clipping is indicated with the H character (e.g. 10H85M5H). 
 Besides these two approaches NextGenMap also support *"silent clipping"*. If NextGenMap is set to silent clipping it outputs the clipped reads to the SAM file and omits the S/H character in the cigar string (e.g. 85M).  Although this is not officially part of the SAM format it is sometimes required if down stream analysis programs/scripts don't support clipping.
 
-_Parameters: --hard-clip, --silent-clip_
+_Parameters: ==--hard-clip, --silent-clip_==
 
 h2. Indexing
 
 NextGenMap uses a memory efficient index structure (hash table) to store (per default) the positions of every third 13-mers present in the reference genome. With these settings the index for the human genome uses about 3.3 GB of memory. The size of the seed word and the number of bases between two adjacent seed words can be modified with the --kmer and the --kmer-skip parameter. Please note that changing these parameters directly influences the memory consumption and the runtime of NextGenMap. Simulations have shown that indexing every third 13-mer is sufficient for high sensitive mapping. Thus, *it is not recommended to change these parameters.* 
 
-_Parameters: --kmer, --kmer-skip_
+_Parameters: ==--kmer, --kmer-skip_==
 
 h2. Candidate search
 
