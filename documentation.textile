@@ -51,8 +51,8 @@ h3. Advanced settings:
 
 </pre>
 
-fn1.
-h2. Understanding the command line output.
+
+h2.(#Under) Understanding the command line output.
 
 <pre>
 [Progress] Mapped: 98370, Buffer: 0.02 0.10, CS: 15 5 2.39, Pairs: 99.84 400.00
@@ -124,7 +124,7 @@ or
 perl shuffleFA.pl forward_reads.fa reverse_reads.fa shuffled_reads.fa
 </pre>
   
-IMPORTANT: NextGenMap (and any other mapping method) does not check/compare read names. It assumes that the reads are in the correct order. Thus, the input file must only contain pairs of reads. *Mixing single end and paired end reads is not supported and will corrupt the mapping results.* Please see [[documentation# Understanding the command line output|link]] for more information. If you still want to mix single and paired end data, we suggest concatenating the mapped SAM files together.
+IMPORTANT: NextGenMap (and any other mapping method) does not check/compare read names. It assumes that the reads are in the correct order. Thus, the input file must only contain pairs of reads. *Mixing single end and paired end reads is not supported and will corrupt the mapping results.* Please see [[documentation# Under|link]] for more information. If you still want to mix single and paired end data, we suggest concatenating the mapped SAM files together.
 
 h2. Output
 
