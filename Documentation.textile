@@ -215,6 +215,7 @@ _Parameters: ==--min-insert-size, --max-insert-size, --paired==_
 
 h2. Apendix
 
+<p id="requirements"></p>
 h3.  Hardware & Software requirements
 
 | *CPU:*            | SSE enabled 64 bit dual-core (quad-core or more recommended)    |
