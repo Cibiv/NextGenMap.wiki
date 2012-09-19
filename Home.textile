@@ -10,12 +10,11 @@ Source code (NextGenMap):
 <a class="zip_download_link" href="https://github.com/Cibiv/NextGenMap/zipball/master">Download this project as a .zip file</a>
 <a class="tar_download_link" href="https://github.com/Cibiv/NextGenMap/tarball/master">Download this project as a tar.gz file</a>
 
-
-"ngm-src-08_30_2012.tar.bz2":http://www.cibiv.at/software/ngm/NGM/download/ngm-src-08_30_2012.tar.gz
-
-Source code (MASon): "mason-src-08_31_2012.tar.gz":http://www.cibiv.at/software/ngm/mason/download/mason-src-08_31_2012.tar.gz
-
-SVN (account required): svn co https://intern.cibiv.univie.ac.at/svn/ngm/trunk ngm-trunk
+Source code (MASon):
+            <section id="downloads">
+              <a class="zip_download_link" href="https://github.com/Cibiv/MASon/zipball/master">Download this project as a .zip file</a>
+              <a class="tar_download_link" href="https://github.com/Cibiv/MASon/tarball/master">Download this project as a tar.gz file</a>
+            </section>
 
 h2. Changelog:
 
