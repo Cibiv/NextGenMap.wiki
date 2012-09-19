@@ -12,7 +12,7 @@ h3. Build MASon:
 <pre>
 wget https://github.com/Cibiv/MASon/tarball/master -O MASon.tar.gz
 tar xfvz MASon.tar.gz
-cd mason-trunk
+cd Cibiv-MASon*
 mkdir -p build/release
 cd build/release/
 cmake -DCMAKE_BUILD_TYPE=Release ../..
@@ -37,7 +37,7 @@ h3. Build NGM:
 <pre>
 wget https://github.com/Cibiv/NextGenMap/tarball/master -O NGM.tar.gz
 tar xvfz NGM.tar.gz
-cd ngm-trunk
+cd Cibiv-NextGenMap*
 mkdir -p build/release
 cd build/release/
 cmake -DCMAKE_BUILD_TYPE=Release ../..
