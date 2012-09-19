@@ -1,0 +1,228 @@
+*_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at!_*
+
+h1. Command line interface
+
+<pre>
+Usage:  ngm [-c <path>] -q <reads> -r <reference> -o <output> [parameter]
+</pre>
+
+h3. Input/Output:
+
+| -c/--config <path> | Path to the config file. The config file contains all advanced options. If this parameter is omitted, default values will be used.|
+| -r/--reference <path> |Path to the reference genome (format: (gzipped) FASTA). NGM will preprocess the reference file if no other option is given.|
+| -q/--query <path> | Path to the read file. Valid input formats are: (gzipped) FASTA/Q, SAM/BAM. |
+| -p/--paired | Input data is paired end. (default: off) |
+| -I/--min-insert-size | The minimum insert size for paired end alignments (default: 0) |
+| -X/--max-insert-size | The maximum insert size for paired end alignments (default: 1000) |
+
+h3. Output:
+
+| -o/--output <path> | Path to output file. |
+| -b/--bam | Output BAM instead of SAM. (default: sam)  |
+| --hard-clip | Use hard instead of soft clipping for BAM/SAM output |
+| --silent-clip	| Hard clip reads but don't add clipping information to CIGAR string |
+
+h3. General:
+
+| -t/--threads <int> | Number of candidate search threads |
+| -s/--sensitivity <float> | A value between 0 and 1 that determines which genomic regions are subjected to the alignment, with respect to the region with the highest seed frequency. 
+0 means that all possible mapping locations will be evaluated
+1 means that only the best possible mapping location(s) will be evaluated
+Higher values will reduce the runtime but also have a negativ effect on maping sensitivity. 
+(default: estimated from input data) |
+| -i/--min-identity <0-1> | All reads mapped with an identity lower than this threshold will be reported as unmapped (default: disabled) |
+| -R/--min-residues <int> | All reads mapped with lower than <int> residues will be reported as unmapped (default: disabled)) |
+| -g/--gpu [int,...] | Use GPU(s) for alignment computation (GPU Ids are zero-bassed!).
+                                   With -g or --gpu, GPU 0 will be used.
+                                   With -g 1 or --gpu, 1 GPU 1 will be used.
+                                   With -g 0,1 or --gpu, 0,1 GPU 0 and 1 will be used.
+                                If -g/--gpu is ommitted, alignments will be computed on the CPU (not supported for bs-mapping!)|
+| --bs-mapping | Enables bisulfite mapping (For bs-mapping seed-skip will be applied to the reads instead of the reference sequence). |
+| -h/--help | Prints help and aborts program |
+
+h3. Advanced settings:
+
+| -k/--kmer [10-15] | Seed length in bases. (default: 13) |
+| --kmer-skip <int> | Number of seed to skip when building the lookup table from the reference (default: 2) |
+| -m/mode [0,1] | Alignment mode: 0 = local, 1 = semi-global. (default: 0) |
+| -C/--max-consec-indels <int> | Maximum number of consecutive indels allowed. (default: estimated from input) |
+
+</pre>
+
+h2. Understanding the command line output
+
+<pre>
+[Progress] Mapped: 98370, Buffer: 0.02 0.10, CS: 15 5 2.39, Pairs: 99.84 400.00
+</pre>
+
+| *Mapped:* | Number of already mapped reads |
+| *Buffer:* | Load factor of the score computation buffer (first: 0.02) and the alignment computation buffer (second: 0.10) |
+| *CS:*     | Number of bits used for hashing positions (first), 
+Number of overflows in the last CS batch (second), 
+time required for the most recent CS batch |
+| *Pairs:*  | Percentage of pairs NextGenMap was able to align with correct orientation and distance (first), 
+average insert size (second) |
+
+h1. General notes
+
+NextGenMap consists of four main steps: 
+* Step 1: Indexing the reference genome (only once)
+* Step 2: Identification of possible mapping regions on the reference genome (candidate search)
+* Step 3: Computation of alignment scores for all regions found in step 2 
+* Step 4: Computation of the full alignment for the best scoring region found in step 3
+
+NextGenMap is designed to align short and long Next Generation Sequencing reads. In addition we emphasize the utilization of available hardware. To do so,NextGenMap can use a GPU to reduce runtime. As a consequence the overall architecture of NextGenMap is different from the architecture of CPU only read mapping programs. In order to fully utilize a GPU a large number (>500000) alignment (score) computations are required. Therefore, NextGenMap employs two buffers. One for the score computation and another for the alignment calculation. Both buffers are used to "collect" sequences before submitting them to the GPU. Another important point is to avoid idle time on the CPU while sequence alignments are computed on the GPU. These two characteristics directly influence the memory consumption and the CPU usage of NextGenMap.-
+
+h2. Memory consumption
+
+The average memory consumption of NextGenMap is 5-6 GB for human Illumina data. However, the memory usage also depends on how many reads are stored in the two buffers. Typically the buffer load is between 0 and 50%. However, if  throughout the program, the number of possible mapping locations is higher than than the number of alignments that can be computed, the load of the buffer can reach 100%. In such a case memory usage might be increased by 20% to 30%. If this poses a problem, the best solution is to reduce the number of CPU threads.
+
+h2. CPU usage
+
+The average number of threads active during runtime is equal to the number specified (-t) by the user. Still, in rare cases NextGenMap may exceed this number due to threads that are responsible for managing the data during runtime. Note, that NextGenMap has no problem at all if no more CPU cores are available.
+
+For example, running NextGenMap using 4 threads (-t 4) on data sets that requires a very thorough search the number of used CPU threads might increase to 6 if existing. Please note, running NextGenMap on a computer that only supports the execution of 4 threads will not hinder the program to produce reliable results.
+
+Please note that this will be addressed in one of the future releases of NextGenMap.
+
+h2. Parameter estimation
+
+NextGenMap is able to estimate the most important parameters, like the sensitivity parameter, based on the input data. Currently, NextGenMap uses the first one million reads in the data set for this purpose. Note that, a increased number of reads having a high proportion of N's in their sequence may hinder the correct estimation of the parameters. Therefore, if possible, this should be avoided.
+
+h2. Input
+
+NextGenMap supports (gzipped) FASTA, (gzipped) FASTQ, SAM and BAM files as input. It is not necessary to specify the format of the input file explicitly. NextGenMap will automatically determine the format.
+
+h3. Paired end data
+
+Currently, NextGenMap only supports paired end data in a single file.
+
+Format:
+<pre>
+>Read_1/1
+NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+>Read_1/2
+NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+>Read_2/1
+NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+>Read_2/2
+    .
+    .
+    .
+</pre>
+
+If you have your paired end data in two files, please use the shuffle.pl script to convert them:
+
+<pre>
+perl shuffleFQ.pl forward_reads.fq reverse_reads.fq suffled_reads.fq
+</pre>
+or
+<pre>
+perl shuffleFA.pl forward_reads.fa reverse_reads.fa shuffled_reads.fa
+</pre>
+  
+IMPORTANT: NextGenMap (and any other mapping method) does not check/compare read names. It assumes that the reads are in the correct order. Thus, the input file must only contain pairs of reads. *Mixing single end and paired end reads is not supported and will corrupt the mapping results.* Please see [[documentation#Understanding the command line output|link]] for more information. If you still want to mix single and paired end data, we suggest concatenating the mapped SAM files together.
+
+h2. Output
+
+Currently NextGenMap by default supports SAM output. For your convenience BAM output is also supported. NextGenMap, in contrast to many other methods, always reports the MD string.
+
+
+  BAM output is currently in testing phase and will be added in the near future. 
+
+h3. Mapping Quality
+
+NextGenMap estimates mapping quality similar to BWA-SW:
+
+MQ = 60* (ASb - ASs) / ASb
+
+ASb ... alignment score of best alignment
+ASs ... alignment score of second best alignment
+
+h3. Custom SAM Tags
+
+| *AS* | Alignment sore |
+| *NM* | Number of mismatches in the alignment (does not include insertions and deletions) |
+| *XI* | Identity of the alignment |
+| *X0* | Number of equal scoring hits |
+| *X1* | Number of suboptimal hits found |
+| *XE* | Number of supporting seeds |
+| *XR* | Number of aligned residues |
+| *MD* | Mismatching and deleted positions/bases |
+
+h3. Equal scoring mapping positions
+
+If a read aligns to two or more regions on the genome having the same alignment score, NextGenMap reports *(per default)* randomly pics one position that is reported and sets the mapping quality to zero.
+
+Please not that the possibility to print all equal scoring locations as distinct mappings (one line per location) will be available in the next release.
+
+h3. Clipping
+
+Per default NextGenMap uses a local alignment algorithm. Thus it discards parts at the beginning/end of the reads that contain a high number of errors (clipping). The SAM format distinguish between hard and soft clipping.
+
+For *soft clipping* the SAM file always contains the full unclipped reads. The regions of the read that were discarded during the alignment are indicated with the S character in the cigar string (e.g. 10S85M5S). 
+For *hard clipping* the SAM files contains the clipped reads and in the CIGAR string clipping is indicated with the H character (e.g. 10H85M5H). 
+Besides these two approaches NextGenMap also support *"silent clipping"*. If NextGenMap is set to silent clipping it outputs the clipped reads to the SAM file and omits the S/H character in the cigar string (e.g. 85M).  Although this is not officially part of the SAM format it is sometimes required if down stream analysis programs/scripts don't support clipping.
+
+_Parameters: --hard-clip, --silent-clip_
+
+h2. Indexing
+
+NextGenMap uses a memory efficient index structure (hash table) to store (per default) the positions of every third 13-mers present in the reference genome. With these settings the index for the human genome uses about 3.3 GB of memory. The size of the seed word and the number of bases between two adjacent seed words can be modified with the --kmer and the --kmer-skip parameter. Please note that changing these parameters directly influences the memory consumption and the runtime of NextGenMap. Simulations have shown that indexing every third 13-mer is sufficient for high sensitive mapping. Thus, *it is not recommended to change these parameters.* 
+
+_Parameters: --kmer, --kmer-skip_
+
+h2. Candidate search
+
+During the candidate search NextGenMap retrieves the genomic positions of all 13-mers of a given read from the index. A small hash-table finds short regions on the genome where the number of matching 13-mers from the read exceeds a threshold  _t_.  In contrast, NextGenMap estimates _t_ individually for each read based on the number of 13-mers _b_ that match to the best matching position (the position with the highest number of 13-mer matches) on the genome: _t = b * s, 0 <= s <= 1_ For other programs (e.g. SHRiMP2) _t_ is fixed for all reads.
+
+All regions on the genome that match more than _t_ 13-mers from the read are considered possible mapping locations (candidates) and will be evaluated using a sequence alignment.
+
+If _s_ is set to 0, NextGenMap will evaluate all regions that match 1 or more 13-mer from the read. If _s_ is set to 1 NextGenMap will only evaluate the regions of the genome that match _b_ 13-mers from the read. Thus, lowering _s_ reduces the mapping sensitivity but also greatly reduces the runtime. Consequently, increasing _s_ increases the mapping sensitivity at the cost of runtime. In general values between 0.5 and 0.8 give the best trade-off between speed and sensitivity.
+
+*If _s_ is not specified*, NextGenMap estimates the best value from the input data *(recommended)*.
+
+_Parameters: --sensitivity_
+
+h2. Score and alignment computation
+
+NextGenMap uses a banded alignment algorithm to evaluate possible mapping location. So instead of the full alignment matrix only the corridor surrounding the main diagonal is computed.
+
+Note that the corridor does not limit the number of insertion and deletions within a read. Only the number of consecutive insertions or deletions are limited. For example, a corridor width of 10 allows for 10 consecutive insertions or deletions.
+
+The width of the corridor is computed based on the read length. However, it can also be changed manually by using the --corridor parameter. 
+In addition, the --mode parameter can be used to switch between the local (default) and the end-free alignment mode. 
+
+Alignment computation can be done either on the CPU or on the GPU, if available. Please see [[Documentation#General | Parameters/General]] for more details.
+
+_Parameter: --mode, --corridor, --gpu_
+
+h2. Paired end mapping
+
+NextGenMap uses paired end information to improve the mapping sensitivity. Currently, NextGenMap only accepts paired-end data in a single file (see [[documentation#Paired end data|link]])
+To activate paired-end mapping use the -p/--paired parameter. The parameters --min-insert-size and --max-insert size can be used to specify the expected range of insert size. 
+
+If NextGenMap is unable to map a pair of reads with the correct orientation and distance both mates will be mapped in single-end mode.
+
+_Parameters: --min-insert-size, --max-insert-size, --paired_
+
+
+h2. Apendix
+
+h3.  Hardware & Software requirements
+
+| *CPU:*            | SSE enabled 64 bit dual-core (quad-core or more recommended)    |
+| *RAM:*            | 8 GB for human (2 GB for genomes < 500 MBp)              |
+| *GPU (optional):* | CUDA (Nvidia) or ATI Stream Technology (ATI) enabled     |
+| *OS:*             | Linux (OpenSUSE with gcc 4.3.4 or Ubuntu 12.04 with gcc 4.6 recommended)              |
+| *Software:*       |CUDA 3.2 (or higher), 
+AMD Accelerated Parallel Processing SDK 2.5  |
+
+*Important:*
+In order to run NextGenMap on the CPU only the AMD APP SDK is required.
+Running NextGenMap with an ATI GPU also requires the AMD APP SDK.
+Running NextGenMap with a NVidia GPU requires CUDA.
+If you want to map in bs-mapping mode a NVidia GPU + CUDA is required.
+
+
+*_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at!_*
