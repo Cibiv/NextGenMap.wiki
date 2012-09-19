@@ -39,14 +39,14 @@ Higher values will reduce the runtime but also have a negativ effect on maping s
                                    With ==-g 1 or --gpu==, 1 GPU 1 will be used.
                                    With ==-g 0,1 or --gpu==, 0,1 GPU 0 and 1 will be used.
                                 If ==-g/--gpu== is ommitted, alignments will be computed on the CPU (not supported for bs-mapping!)|
-| ==--bs-mapping== | Enables bisulfite mapping (For bs-mapping seed-skip will be applied to the reads instead of the reference sequence). |
-|== -h/--help== | Prints help and aborts program |
+|==--bs-mapping== | Enables bisulfite mapping (For bs-mapping seed-skip will be applied to the reads instead of the reference sequence). |
+|==-h/--help== | Prints help and aborts program |
 
 h3. Advanced settings:
 
 | ==-k/--kmer [10-15]== | Seed length in bases. (default: 13) |
 | ==--kmer-skip <int>== | Number of seed to skip when building the lookup table from the reference (default: 2) |
-| ==-m/mode [0,1] ==| Alignment mode: 0 = local, 1 = semi-global. (default: 0) |
+| ==-m/mode [0,1]==| Alignment mode: 0 = local, 1 = semi-global. (default: 0) |
 | ==-C/--max-consec-indels <int>== | Maximum number of consecutive indels allowed. (default: estimated from input) |
 
 </pre>
@@ -73,7 +73,7 @@ NextGenMap consists of four main steps:
 * Step 3: Computation of alignment scores for all regions found in step 2 
 * Step 4: Computation of the full alignment for the best scoring region found in step 3
 
-NextGenMap is designed to align short and long Next Generation Sequencing reads. In addition we emphasize the utilization of available hardware. To do so,NextGenMap can use a GPU to reduce runtime. As a consequence the overall architecture of NextGenMap is different from the architecture of CPU only read mapping programs. In order to fully utilize a GPU a large number (>500000) alignment (score) computations are required. Therefore, NextGenMap employs two buffers. One for the score computation and another for the alignment calculation. Both buffers are used to "collect" sequences before submitting them to the GPU. Another important point is to avoid idle time on the CPU while sequence alignments are computed on the GPU. These two characteristics directly influence the memory consumption and the CPU usage of NextGenMap.-
+NextGenMap is designed to align short and long Next Generation Sequencing reads. In addition we emphasize the utilization of available hardware. To do so,NextGenMap can use a GPU to reduce runtime. As a consequence the overall architecture of NextGenMap is different from the architecture of CPU only read mapping programs. In order to fully utilize a GPU a large number (>500000) alignment (score) computations are required. Therefore, NextGenMap employs two buffers. One for the score computation and another for the alignment calculation. Both buffers are used to "collect" sequences before submitting them to the GPU. Another important point is to avoid idle time on the CPU while sequence alignments are computed on the GPU. These two characteristics directly influence the memory consumption and the CPU usage of NextGenMap.
 
 h2. Memory consumption
 
@@ -184,7 +184,7 @@ If _s_ is set to 0, NextGenMap will evaluate all regions that match 1 or more 13
 
 *If _s_ is not specified*, NextGenMap estimates the best value from the input data *(recommended)*.
 
-_Parameters: --sensitivity_
+_Parameters: ==--sensitivity==_
 
 h2. Score and alignment computation
 
@@ -197,7 +197,7 @@ In addition, the --mode parameter can be used to switch between the local (defau
 
 Alignment computation can be done either on the CPU or on the GPU, if available. Please see [[Documentation#General | Parameters/General]] for more details.
 
-_Parameter: --mode, --corridor, --gpu_
+_Parameter: ==--mode, --corridor, --gpu==_
 
 h2. Paired end mapping
 
@@ -206,7 +206,7 @@ To activate paired-end mapping use the -p/--paired parameter. The parameters --m
 
 If NextGenMap is unable to map a pair of reads with the correct orientation and distance both mates will be mapped in single-end mode.
 
-_Parameters: --min-insert-size, --max-insert-size, --paired_
+_Parameters: ==--min-insert-size, --max-insert-size, --paired==_
 
 
 h2. Apendix
