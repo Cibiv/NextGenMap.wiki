@@ -78,4 +78,8 @@ Index the genome only:
 ngm -r reference-sequence.fa
 </pre>
 
+h2. Please cite:
+ Upcoming.
+
+
 *_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at!_*
