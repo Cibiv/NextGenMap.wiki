@@ -10,7 +10,7 @@ cudatoolkit (required for bs-mapping)
 h3. Build MASon:
 
 <pre>
-wget http://www.cibiv.at/software/ngm/mason/download/mason-src-08_31_2012.tar.gz
+wget https://github.com/Cibiv/MASon/tarball/master
 tar xfvz mason-src-08_31_2012.tar.gz
 cd mason-trunk
 mkdir -p build/release
@@ -35,7 +35,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:`pwd`
 h3. Build NGM:
 
 <pre>
-wget http://www.cibiv.at/software/ngm/NGM/download/ngm-src-08_30_2012.tar.gz
+wget https://github.com/Cibiv/NextGenMap/tarball/master
 tar xvfz ngm-src-08_30_2012.tar.gz
 cd ngm-trunk
 mkdir -p build/release
