@@ -34,7 +34,7 @@ Please not, if you want to map in bs-mapping mode a NVidia GPU + CUDA is require
 
 h2. How to build NGM from source?
 
-see [[Installation|Install]]
+see [[Installation|Installation]]
 
 h2. How to use NGM?
 
