@@ -166,13 +166,13 @@ For *soft clipping* the SAM file always contains the full unclipped reads. The r
 For *hard clipping* the SAM files contains the clipped reads and in the CIGAR string clipping is indicated with the H character (e.g. 10H85M5H). 
 Besides these two approaches NextGenMap also support *"silent clipping"*. If NextGenMap is set to silent clipping it outputs the clipped reads to the SAM file and omits the S/H character in the cigar string (e.g. 85M).  Although this is not officially part of the SAM format it is sometimes required if down stream analysis programs/scripts don't support clipping.
 
-_Parameters: ==--hard-clip, --silent-clip_==
+_Parameters: ==--hard-clip==, ==--silent-clip==_
 
 h2. Indexing
 
 NextGenMap uses a memory efficient index structure (hash table) to store (per default) the positions of every third 13-mers present in the reference genome. With these settings the index for the human genome uses about 3.3 GB of memory. The size of the seed word and the number of bases between two adjacent seed words can be modified with the --kmer and the --kmer-skip parameter. Please note that changing these parameters directly influences the memory consumption and the runtime of NextGenMap. Simulations have shown that indexing every third 13-mer is sufficient for high sensitive mapping. Thus, *it is not recommended to change these parameters.* 
 
-_Parameters: ==--kmer, --kmer-skip_==
+_Parameters: ==--kmer==, ==--kmer-skip==_
 
 h2. Candidate search
 
