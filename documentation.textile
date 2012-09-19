@@ -19,7 +19,7 @@ h3. Input/Output:
 
 h3. Output:
 
-|==-o/--output <path> ==| Path to output file. |
+|==-o/--output <path>==| Path to output file. |
 |==-b/--bam== | Output BAM instead of SAM. (default: sam)  |
 |==--hard-clip== | Use hard instead of soft clipping for BAM/SAM output |
 |==--silent-clip==| Hard clip reads but don't add clipping information to CIGAR string |
@@ -27,14 +27,14 @@ h3. Output:
 h3. General:
 
 | ==-t/--threads <int>== | Number of candidate search threads |
-| ==-s/--sensitivity <float> ==| A value between 0 and 1 that determines which genomic regions are subjected to the alignment, with respect to the region with the highest seed frequency. 
+| ==-s/--sensitivity <float>==| A value between 0 and 1 that determines which genomic regions are subjected to the alignment, with respect to the region with the highest seed frequency. 
 0 means that all possible mapping locations will be evaluated
 1 means that only the best possible mapping location(s) will be evaluated
 Higher values will reduce the runtime but also have a negativ effect on maping sensitivity. 
 (default: estimated from input data) |
-|== -i/--min-identity <0-1> ==| All reads mapped with an identity lower than this threshold will be reported as unmapped (default: disabled) |
-| ==-R/--min-residues <int>== | All reads mapped with lower than <int> residues will be reported as unmapped (default: disabled)) |
-|== -g/--gpu [int,...]== | Use GPU(s) for alignment computation (GPU Ids are ==zero-bassed==!).
+|==-i/--min-identity <0-1>==| All reads mapped with an identity lower than this threshold will be reported as unmapped (default: disabled) |
+|==-R/--min-residues <int>== | All reads mapped with lower than <int> residues will be reported as unmapped (default: disabled)) |
+|==-g/--gpu [int,...]== | Use GPU(s) for alignment computation (GPU Ids are ==zero-bassed==!).
                                    With ==-g or --gpu==, GPU 0 will be used.
                                    With ==-g 1 or --gpu==, 1 GPU 1 will be used.
                                    With ==-g 0,1 or --gpu==, 0,1 GPU 0 and 1 will be used.
