@@ -10,7 +10,7 @@ h3. Input/Output:
 
 ***
 
-|--c/----config <path>| Path to the config file. The config file contains all advanced options. If this parameter is omitted, default values will be used.|
+|--c/ ----config <path>| Path to the config file. The config file contains all advanced options. If this parameter is omitted, default values will be used.|
 |-r/ --reference <path> |Path to the reference genome (format: (gzipped) FASTA). NGM will preprocess the reference file if no other option is given.|
 |-q/ --query <path> | Path to the read file. Valid input formats are: (gzipped) FASTA/Q, SAM/BAM. |
 |-p/ --paired | Input data is paired end. (default: off) |
