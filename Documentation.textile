@@ -1,6 +1,7 @@
 *_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at!_*
 
-See also Chapter 4:#C4
+
+h2(#C4). Chapter 4
 fgsdfgs
 
 
@@ -10,8 +11,7 @@ sdfg
 
 sdfg
 sdfgsdfg
-h2(#C4). Chapter 4
-
+See also Chapter 4:#C4
 
 h1. Command line interface
 
