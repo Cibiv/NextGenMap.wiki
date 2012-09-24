@@ -6,7 +6,6 @@ NextGenMap is a flexible and fast read mapping program that is more than twice a
 
 h2. Download
 
-Source code (NextGenMap): 
 <a class="zip_download_link" href="https://github.com/Cibiv/NextGenMap/zipball/master">Download NextGenMap as a .zip file</a>
 <a class="tar_download_link" href="https://github.com/Cibiv/NextGenMap/tarball/master">Download NextGenMap as a tar.gz file</a>
 
