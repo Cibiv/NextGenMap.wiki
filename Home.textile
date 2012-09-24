@@ -16,7 +16,9 @@ h2. Changelog:
 * 0.3.1: Improved bs-mapping.
 * 0.3.0: New release.
 * 0.2.0: Initial release.
-h2.  Hardware & Software requirements
+
+
+h2. Hardware & Software requirements
 
 | *CPU:*            | SSE enabled 64 bit dual-core (quad-core or more recommended)    |
 | *RAM:*            | 8 GB for human (2 GB for genomes < 500 MBp)              |
