@@ -89,7 +89,7 @@ NextGenMap is able to estimate the most important parameters, like the sensitivi
 
 h2. Input
 
-NextGenMap supports (gzipped) FASTA, (gzipped) FASTQ, SAM and BAM files as input. It is not necessary to specify the format of the input file explicitly. NextGenMap will automatically determine the format.
+NextGenMap supports (optional: gzipped) FASTA, (optional: gzipped) FASTQ, SAM and BAM files as input. It is not necessary to specify the format of the input file explicitly. NextGenMap will automatically determine the format.
 
 <p id="Paired"></p>
 
