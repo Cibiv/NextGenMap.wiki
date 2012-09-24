@@ -47,9 +47,9 @@ h3. Advanced settings:
 
 </pre>
 
-==<p id="Under"></p>==
 
-h2. Understanding the command line output:
+
+h2. Understanding the command line output:==<p id="Under"></p>==
 
 <pre>
 [Progress] Mapped: 98370, Buffer: 0.02 0.10, CS: 15 5 2.39, Pairs: 99.84 400.00
