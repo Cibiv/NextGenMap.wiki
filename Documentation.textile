@@ -47,7 +47,7 @@ h3. Advanced settings:
 
 </pre>
 
-<p id="Under"></p>
+==<p id="Under"></p>==
 
 h2. Understanding the command line output:
 
@@ -121,7 +121,7 @@ or
 perl shuffleFA.pl forward_reads.fa reverse_reads.fa shuffled_reads.fa
 </pre>
   
-IMPORTANT: NextGenMap does not check/compare read names. It assumes that the reads are in the correct order. Thus, the input file must only contain pairs of reads. *Mixing single end and paired end reads is not supported and will corrupt the mapping results.* Please see <a href="#Under">link</a> for more information. If you still want to mix single and paired end data, we suggest concatenating the mapped SAM files together. 
+IMPORTANT: NextGenMap does not check/compare read names. It assumes that the reads are in the correct order. Thus, the input file must only contain pairs of reads. *Mixing single end and paired end reads is not supported and will corrupt the mapping results.* Please see ==<a href="#Under">link</a>== for more information. If you still want to mix single and paired end data, we suggest concatenating the mapped SAM files together. 
 
 h2. Output
 
