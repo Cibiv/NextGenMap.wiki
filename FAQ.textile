@@ -1,12 +1,11 @@
 *Q: Will NextGenMap run on a desktop computer?*
 
 
-A: Yes. In fact NextGenMap is able to adapt to the available hardware. Thus is will work on desktop as well as on server machines. If your desktop computer is equipped with a GPU we recommend you to specify the -g/ --gpu parameter when running NextGenMap. Please see [[Documentation|Documentation]]
- <a href="https://github.com/Cibiv/NextGenMap/wiki/Documentation"> Parameters/General </a> for more details.
+A: Yes. In fact NextGenMap is able to adapt to the available hardware. Thus is will work on desktop as well as on server machines. If your desktop computer is equipped with a GPU we recommend you to specify the -g/ --gpu parameter when running NextGenMap. Please see [[Documentation|Documentation]] for more details.
 
 *Q: Is it possible to use NextGenMap without a GPU?*
 
-A: In fact running NextGenMap without a GPU is the default mode. However, the AMD APP SDK has to be installed to run NextGenMap on the CPU. Please see <a href="https://github.com/Cibiv/NextGenMap/wiki/Documentation"> Hardware & Software requirements</a> for more information.
+A: In fact running NextGenMap without a GPU is the default mode. However, the AMD APP SDK has to be installed to run NextGenMap on the CPU. Please see [[Documentation|Documentation]] for more information.
 Please note that at the moment --bs-mapping is not supported without a GPU. Support for CPU base --bs-mapping will be added in the future.
 
 *Q: Which GPUs are compatible with NextGenMap?*
@@ -15,8 +14,7 @@ A: NextGenMap requires a CUDA enabled NVidia or an AMD APP enabled ATI GPU. See 
 
 *Q: How can i tell NextGenMap to use my GPU(s)?*
 
-A: Use the -g/--gpu parameter. Please see <a href="https://github.com/Cibiv/NextGenMap/wiki/Documentation"> 
-Parameters/General </a> for more details.
+A: Use the -g/--gpu parameter. Please see [[Documentation|Documentation]] for more details.
 
 *Q: I have a question/comment/problem/suggestion. Who should I contact?*
 
