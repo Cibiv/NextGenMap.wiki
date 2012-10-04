@@ -20,10 +20,11 @@ cd ../../bin
 ./NGM
 </pre>
 
-For BAM support Bamtools (http://sourceforge.net/projects/bamtools/) is required. If bamtools includes/libs are not installed in the default directories (e.g. /user/lib) please add:
+For BAM support Bamtools (http://sourceforge.net/projects/bamtools/) is required. 
+If the bamtools or the OpenCL includes/libs are not installed in the default directories (e.g. /user/lib) please add:
 
 <pre>
--DCMAKE_PREFIX_PATH=<path to bamtools folder>
+-DCMAKE_PREFIX_PATH="<path to bamtools folder>[;<path to opencl>]"
 </pre>
 
 to the camke command.
@@ -31,7 +32,7 @@ to the camke command.
 Example:
 
 <pre>
-cmake ../../ -DCMAKE_PREFIX_PATH=/software/ngm/src/bamtools/ -DCMAKE_BUILD_TYPE=Release
+cmake ../../ -DCMAKE_PREFIX_PATH="/software/ngm/src/bamtools/;/home/CIBIV/philipp_/AMD-APP-SDK/" -DCMAKE_BUILD_TYPE=Release
 </pre>
 
 NGM was tested on openSUSE 11.4 (x86_64) with GCC 4.3.4. and on Ubuntu 12.04 (x86_64) with GCC 4.6.3
