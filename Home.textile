@@ -12,6 +12,7 @@ h2. Download
 
 h2. Changelog:
 
+* 0.4: MASon and NextGenMap merged. CPU based bisulfite mapping added. Minor increase in mapping sensitivity Several minor bugfixes.
 * 0.3.1.1: Minor fix to work with gcc 4.5+.
 * 0.3.1: Improved bs-mapping.
 * 0.3.0: New release.
