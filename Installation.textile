@@ -1,36 +1,9 @@
-Building NextgenMap consits of two steps. Since NextGenMap uses the MASon library to compute alignments, MASon has to be present on you computer in order to run NextGenMap. Building MASon/NextGenMap was tested on OpenSUSE and Ubuntu.
-
 *Required software for building MASon:*
 build-essentials (gcc, ...)
 cmake
 zlib (Ubuntu: zlib1g-dev)
-AMD-APP SDK (required for normal mapping GPU/CPU)
-cudatoolkit (required for bs-mapping)
-
-h3. Build MASon:
-
-<pre>
-wget https://github.com/Cibiv/MASon/tarball/master -O MASon.tar.gz
-tar xfvz MASon.tar.gz
-cd Cibiv-MASon*
-mkdir -p build/release
-cd build/release/
-cmake -DCMAKE_BUILD_TYPE=Release ../..
-make
-make install (root required)
-</pre>
-
-After building you find the compiled libraries in the "mason-trunk/bin" folder.
-
-<pre>
-cd ../../bin
-</pre>
-
-If you don't have the required permissions to install MASon on your system (make install), please add the path to the MASon libs to yout LD_LIBRARY_PATH:
-
-<pre>
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:`pwd`
-</pre>
+AMD-APP SDK (required for mapping on the CPU or on ATI GPUs)
+cudatoolkit (required for mapping on Nvidia GPUs)
 
 h3. Build NGM:
 
