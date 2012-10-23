@@ -176,7 +176,7 @@ During the candidate search NextGenMap retrieves the genomic positions of all 13
 
 All regions on the genome that match more than _t_ 13-mers from the read are considered possible mapping locations (candidates) and will be evaluated using a sequence alignment.
 
-If _s_ is set to 0, NextGenMap will evaluate all regions that match 1 or more 13-mers from the read. If _s_ is set to 1 NextGenMap will only evaluate the regions of the genome that match _b_ 13-mers from the read. Thus, lowering _s_ reduces the mapping sensitivity but also greatly reduces the runtime. In general, values between 0.5 and 0.8 give the best trade-off between speed and sensitivity.
+If _s_ is set to 0, NextGenMap will evaluate all regions that match 1 or more 13-mers from the read. If _s_ is set to 1 NextGenMap will only evaluate the regions of the genome that match _b_ 13-mers from the read. Thus, increasing _s_ reduces the mapping sensitivity but also greatly reduces the runtime. In general, values between 0.5 and 0.8 give the best trade-off between speed and sensitivity.
 
 *If _s_ is not specified*, NextGenMap estimates _s_ from the input data *(recommended)*.
 
