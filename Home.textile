@@ -12,6 +12,7 @@ h2. Download
 
 h2. Changelog:
 
+* 0.4.3: Added BS-mapping cutoff (default 8), Fix for max-consec-indels and silent/hard clip
 * 0.4.2: Reduced memory usage when building hash table, improved parameter estimation, release/debug targets (CMAKE), paired-end flags for SAM/BAM output.
 * 0.4.1: Fixes a problem (segfault) when building the hash-table for large (> 2GB) genomes
 * 0.4: MASon and NextGenMap merged. CPU based bisulfite mapping added. Minor increase in mapping sensitivity Several minor bugfixes.
