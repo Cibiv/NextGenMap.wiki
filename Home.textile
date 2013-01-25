@@ -82,7 +82,11 @@ Index the genome only:
 ngm -r reference-sequence.fa
 </pre>
 
-h2. Please cite:
+h2. Known issues
+
+NextGenMap doesn't work with AMD-APP-SDK v2.7. Please use v2.8 instead.
+
+h2. Please cite
 
  Upcoming.
 
