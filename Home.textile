@@ -88,7 +88,7 @@ NextGenMap doesn't work with AMD-APP-SDK v2.7. Please use v2.8 instead.
 
 The error message "FATAL: Module fglrx not found." can be ignored. It will be removed in one of the next AMD APP SDK releases (http://devgurus.amd.com/message/1286600)
 
-The length of a line in a input FASTA file must not exceed 5000 bp.
+The length of a line in a input FASTA file must not exceed 4096 bp.
 
 h2. Please cite
 
