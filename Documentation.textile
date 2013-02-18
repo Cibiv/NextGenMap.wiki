@@ -58,8 +58,9 @@ h2. Understanding the command line output:
 
 | *Mapped:* | Number of already mapped reads |
 | *Buffer:* | Load factor of the score computation buffer (first: 0.02) and the alignment computation buffer (second: 0.10) |
-| *CS:*     | Number of bits used for hashing positions (first), 
-Number of overflows in the last candidate search (CS) batch (second), 
+| *CS:*     | Average number of scores computed per read (first)
+Number of bits used for hashing positions (second), 
+Number of overflows in the last candidate search (CS) batch (third), 
 time required for the most recent CS batch |
 | *Pairs:*  | Percentage of pairs NextGenMap was able to align with correct orientation and distance (first), 
 average insert size (second) |
