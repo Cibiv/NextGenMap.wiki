@@ -113,14 +113,10 @@ NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
     .
 </pre>
 
-If you have your paired end data in two files, please use the shuffle.pl script to convert them:
+If you have your paired end data in two files, please use "ngm-utils interleave" to convert them:
 
 <pre>
-perl shuffleFQ.pl forward_reads.fq reverse_reads.fq suffled_reads.fq
-</pre>
-or
-<pre>
-perl shuffleFA.pl forward_reads.fa reverse_reads.fa shuffled_reads.fa
+ngm-utils interleave -1 forward_reads.fq -2 reverse_reads.fq -o suffled_reads.fq
 </pre>
   
 IMPORTANT: NextGenMap does not check/compare read names. It assumes that the reads are in the correct order. Thus, the input file must only contain pairs of reads. *Mixing single end and paired end reads is not supported and will corrupt the mapping results.* Please see <a href="#Under">link</a> for more information. If you still want to mix single and paired end data, we suggest concatenating the mapped SAM files together. 
