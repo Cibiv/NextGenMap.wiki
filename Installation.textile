@@ -1,3 +1,45 @@
+With version 0.4.4 building NextGenMap has been simplified. All necessary dependencies are now part of the NextGenMap source code. If you want to build an older version please see LINK.
+
+In order to build NextGenMap only "cMake":http://www.cmake.org/ (>=2.8) and g++ are required. Typically these tools should be already available on your computer. If not, please install them.
+
+For example on Ubuntu use:
+<pre>sudo apt-get install cmake
+sudo apt-get install build-essential</pre>
+
+To build NextGenMap type:
+<pre>wget https://github.com/Cibiv/NextGenMap/tarball/master -O NGM.tar.gz
+tar xvfz NGM.tar.gz
+cd Cibiv-NextGenMap*
+mkdir -p build/release
+cd build/release/
+cmake ../..
+make
+
+cd ../../bin/ngm*
+./ngm</pre>
+
+Please note that ngm doesn't follow the typically make/make install approach. Instead running make creates an directory called ngm-0.x.x in the bin folder that contains all files required to run NextGenMap. To use NextGenMap add this folder to your PATH environment variable. If you want to move NextGenMap to a different location please move the whole folder!
+
+*Important*
+In order to set the necessary environment variables, NextGenMap uses a wrapper script (ngm) to call the actual program (ngm-core). Due to this it is currently not supported to use more than one soft link on ngm.
+
+For example:
+<pre>ln -s /home/xxx/NextGenMap/bin/ngm-0.4.4/ngm /usr/bin/ngm-0.4.4
+ngm-0.4.4
+</pre>
+
+will work, but
+<pre>ln -s /home/xxx/NextGenMap/bin/ngm-0.4.4/ngm /usr/bin/ngm-0.4.4
+ln -s /usr/bin/ngm-0.4.4 /usr/bin/ngm
+ngm
+</pre>
+
+*won't* work!
+
+NextGenMap 0.4.4 was tested on openSUSE 11.4/12.2 (x86_64) with GCC 4.3.4/4.7.1 and on Ubuntu 12.04/12.10 (x86_64) with GCC 4.4.3/4.6.3
+
+h2. Building ngm-0.4.3 or lower
+
 *Required software for building MASon:*
 build-essentials (gcc, ...)
 cmake
@@ -17,8 +59,7 @@ cmake -DCMAKE_BUILD_TYPE=Release ../..
 make
 
 cd ../../bin
-./NGM
-</pre>
+./NGM</pre>
 
 For BAM support Bamtools (http://sourceforge.net/projects/bamtools/) is required. 
 If the bamtools or the OpenCL includes/libs are not installed in the default directories (e.g. /user/lib) please add:
