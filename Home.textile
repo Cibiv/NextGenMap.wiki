@@ -58,7 +58,7 @@ Paired-end mapping using four CPU threads for the candidate search:
 (For preparing your paired end data see [[here|Documentation]])
 
 <pre>
-[perl shuffleFQ.pl forward_reads.fq reverse_reads.fq shuffled_reads.fq]
+[ngm-utils interleave -1 forward_reads.fq -2 reverse_reads.fq -o shuffled_reads.fq]
 ngm -q shuffled_reads.fastq -r reference-sequence.fa -o results.sam -t 4 -p
 </pre>
 
