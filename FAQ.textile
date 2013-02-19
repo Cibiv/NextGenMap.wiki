@@ -5,7 +5,7 @@ A: Yes. In fact NextGenMap is able to adapt to the available hardware. Thus is w
 
 *Q: Is it possible to use NextGenMap without a GPU?*
 
-A: In fact running NextGenMap without a GPU is the default mode. However, the AMD APP SDK has to be installed to run NextGenMap on the CPU. Please see [[Documentation|Documentation]] for more information.
+A: Running NextGenMap without a GPU is the default mode. 
 -Please note that at the moment --bs-mapping is not supported without a GPU. Support for CPU base --bs-mapping will be added in the future.-
 
 *Q: Which GPUs are compatible with NextGenMap?*
