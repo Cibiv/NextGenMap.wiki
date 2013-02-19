@@ -12,6 +12,7 @@ h2. Download
 
 h2. Changelog:
 
+* 0.4.4: Added dependencies (bamtools,...) to the source code, proper error handling for missing input files, mapping statistics (number of mapped, unmapped and written reads) fixed, print OpenCL driver version, fixed a bug that caused NGM to fail when mapping with theta close to 0, when computing theta the results are now rounded before converted to integer, NGM now handles reads that have no sequence, NGM can now handle references that consist of >32k sequences, "Invalid CIGAR string" and "Invalid reference position" errors where converted to warning, ngm-utils added
 * 0.4.3: Added BS-mapping cutoff (default 8), Fix for max-consec-indels and silent/hard clip
 * 0.4.2: Reduced memory usage when building hash table, improved parameter estimation, release/debug targets (CMAKE), paired-end flags for SAM/BAM output.
 * 0.4.1: Fixes a problem (segfault) when building the hash-table for large (> 2GB) genomes
@@ -28,14 +29,7 @@ h2. Hardware & Software requirements
 | *RAM:*            | 8 GB for human (2 GB for genomes < 500 MBp)              |
 | *GPU (optional):* | CUDA (Nvidia) or ATI Stream Technology (ATI) enabled     |
 | *OS:*             | Linux (OpenSUSE with gcc 4.3.4 or Ubuntu 12.04 with gcc 4.6 recommended)              |
-| *Software:*       |CUDA 3.2 (or higher), 
-AMD Accelerated Parallel Processing SDK 2.5  |
-
-*Important:*
-In order to run NextGenMap on the CPU only the AMD APP SDK is required.
-Running NextGenMap with an ATI GPU also requires the AMD APP SDK.
-Running NextGenMap with a NVidia GPU requires CUDA.
-If you want to map in bs-mapping mode a NVidia GPU + CUDA is required.
+| *Software:*       | cmake  |
 
 h2. How to build NGM from source?
 
@@ -72,7 +66,7 @@ Paired-end mapping using four CPU threads for the candidate search and the GPU f
 (For preparing your paired end data see [[here|Documentation]])
 
 <pre>
-[perl shuffleFQ.pl forward_reads.fq reverse_reads.fq shuffled_reads.fq]
+[ngm-utils interleave -1 forward_reads.fq -2 reverse_reads.fq -o shuffled_reads.fq]
 ngm -q shuffled_reads.fastq -r reference-sequence.fa -o results.sam -t 4 -p -g
 </pre>
 
@@ -92,7 +86,7 @@ The length of a line in a input FASTA file must not exceed 4096 bp.
 
 h2. Please cite
 
- Upcoming.
+Upcoming.
 
 
 
