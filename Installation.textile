@@ -7,9 +7,9 @@ For example on Ubuntu use:
 sudo apt-get install build-essential</pre>
 
 To build NextGenMap type:
-<pre>wget https://github.com/Cibiv/NextGenMap/archive/0.4.4.tar.gz -O NGM.tar.gz
-tar xvfz NGM.tar.gz
-cd Cibiv-NextGenMap*
+<pre>wget https://github.com/Cibiv/NextGenMap/archive/0.4.4.tar.gz -O NextGenMap-0.4.4.tar.gz
+tar xvfz NextGenMap-0.4.4
+cd NextGenMap-0.4.4/
 mkdir -p build/release
 cd build/release/
 cmake ../..
@@ -19,6 +19,18 @@ cd ../../bin/ngm*
 ./ngm</pre>
 
 Please note that ngm doesn't follow the typically make/make install approach. Instead running make creates an directory called ngm-0.x.x in the bin folder that contains all files required to run NextGenMap. To use NextGenMap add this folder to your PATH environment variable. If you want to move NextGenMap to a different location please move the whole folder!
+
+To test NextGenMap try:
+
+<pre>wget http://www.cibiv.at/~philipp_/files/ngm-testseq.tgz
+tar xvzf ngm-testseq.tgz
+./ngm-utils interleave -1 dh10b_ecoli.fasta_1.fastq -2 dh10b_ecoli.fasta_2.fastq -o dh10b_ecoli.fasta_all.fastq
+./ngm -r dh10b_ecoli.fasta -q dh10b_ecoli.fasta_all.fastq -o test.sam -p
+</pre>
+
+The last line of the NextGenMap output should look like this:
+<pre>[MAIN] Done (2000 reads mapped (100.00%), 0 reads not mapped, 2000 reads written)(elapsed: 3.327003s)
+</pre>
 
 *Important*
 In order to set the necessary environment variables, NextGenMap uses a wrapper script (ngm) to call the actual program (ngm-core). Due to this it is currently not supported to use more than one soft link on ngm.
