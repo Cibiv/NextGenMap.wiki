@@ -48,6 +48,16 @@ ngm
 
 *won't* work!
 
+h3. Using Nvidia GPUs
+
+If you wan't to use a Nvidia GPU to speedup the mapping, please install the most recent "Nvidia driver":http://www.nvidia.com/Download/index.aspx?lang=en-us for your GPU. Please note, that it is not necessary anymore to install the CUDA (SDK).
+
+Since Nvidia changed the names of the OpenCL libraries recently please execute the following command after installing the driver:
+
+<pre>cp /etc/OpenCL/vendors/nvidia.icd <ngm source directory>/bin/ngm-0.4.4/opencl/vendor/nvidia.icd </pre>
+
+To tell NextGenMap to use the GPU use the -g parameter.
+
 NextGenMap 0.4.4 was tested on openSUSE 11.4/12.2 (x86_64) with GCC 4.3.4/4.7.1 and on Ubuntu 12.04/12.10 (x86_64) with GCC 4.4.3/4.6.3
 
 h2. Building ngm-0.4.3 or lower
