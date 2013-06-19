@@ -12,7 +12,9 @@ h3. Input/Output:
 
 |==-c/--config <path>==| Path to the config file. The config file contains all advanced options. If this parameter is omitted, default values will be used.|
 |==-r/ --reference <path>== |Path to the reference genome (format: (gzipped) FASTA). NGM will preprocess the reference file if no other option is given.|
-|==-q/ --query <path>== | Path to the read file. Valid input formats are: (gzipped) FASTA/Q, SAM/BAM. |
+|==-q/ --query <path>== | Path to the read file. Path to the read file. If the file contains interleaved mates use ==-p/--paired==. Valid input formats are: (gzipped) FASTA/Q, SAM/BAM. |
+|==-1/--qry1 <path>==   | Path to the read file containing mates 1. Valid input formats are: FASTA/Q (gzipped), SAM/BAM |
+|==-2/--qry2 <path>==   | Path to the read file containing mates 2. Valid input formats are: FASTA/Q (gzipped), SAM/BAM |
 |==-p/ --paired== | Input data is paired end. (default: single end) |
 |==-I/ --min-insert-size==| The minimum insert size for paired end reads (default: 0) |
 |==-X/ --max-insert-size==| The maximum insert size for paired end reads (default: 1000) |
@@ -28,6 +30,8 @@ h3. General:
 
 | ==-t/--threads <int>== | Number of threads used for candidate search |
 | ==-s/--sensitivity <float>==| A threshold (0 (sensitive)-1 (fast)) that triggers the alignment computation of a genomic region given the seed word frequency. (default: estimated from input data) |
+| ==-n/--topn== | Prints the <n> best alignments sorted by alignment score. Available ONLY for single-end data (default: 1) |
+| ==--strata==  | Only  output  the  highest  scoring  mappings  for any  given  read,  up  to                               <n> mappings per read. NOTE: If a read has more than <n> mappings with the same                                 score, it is discarded and reported as unmapped.|
 |==-i/--min-identity <0-1>==| All reads mapped with an identity lower than this threshold will be reported as unmapped (default: disabled) |
 |==-R/--min-residues <int>== | All reads mapped with a lower number than n residues will be reported as unmapped (default: disabled)) |
 |==-g/--gpu [int,...]== | Use GPU(s) for alignment computation (GPU Ids are ==zero-bassed==!).
@@ -36,6 +40,7 @@ h3. General:
                                    With ==-g 0,1 or --gpu==, 0,1 GPU 0 and 1 will be used.
                                 If ==-g/--gpu== is ommitted, alignments will be computed on the CPU (not supported for bs-mapping!)|
 |==--bs-mapping== | Enables bisulfite mapping. |
+|==--bs-cutoff ==<==int==>==== | Max. number of Ts in a k-mer. All k-mers were the number of Ts is higher than <int> are ignored (default: 8) |
 |==-h/--help== | Prints help |
 
 h3. Advanced settings:
@@ -43,8 +48,18 @@ h3. Advanced settings:
 | ==-k/--kmer [10-15]== | Seed length in bases. (default: 13) |
 | ==--kmer-skip <int>== | Number of seeds to skip when building the lookup table from the reference (default: 2) |
 | ==--kmer-min <int>== | Minimal number of k-mer hits required to consider a region a CMR. For data sets that show a very high divergence to the reference sequence this can be set to 1 to speed up the mapping process. (default: 0) |
+| ==--max-cmrs &lt;int&gt;== | Reads that have more than <int> CMRs are ignored. (default: infinite) |
 | ==-m/mode [0,1]==| Alignment mode: 0 = local, 1 = semi-global. (default: 0) |
 | ==-C/--max-consec-indels <int>== | Maximum number of consecutive indels allowed. (default: estimated from input) |
+| ==--fast-pairing== |                Mates are mapped individually. If the best alignments for the mates give a proper pair they are marked as paired in the output. If not they are reported as broken pair. |
+| ==--pair-score-cutoff <0-1>== |     All pairs with a score in the range [top score; top score * pair-score-cutoff] are considered equal scoring pairs. For equal scoring pairs insert-size is used to break the ties (default: 0.9). |
+| ==--score-match <int>== |           Match Score (default: 10, bs-mapping: 4) |
+| ==--score-mismatch <int>== |        Mismatch Score (default: -15, bs-mapping: -2) |
+| ==--score-gap-read <int>== |        Gap score in read (default: -20, bs-mapping: -10) |
+| ==--score-gap-ref <int>== |         Gap score in reference (default: -20, bs-mapping: -10) |
+| ==--score-match-tt <int>== |        Only for bs-mapping (default: 4) |
+| ==--score-match-tc <int>== |        Only for bs-mapping (default: 4) |
+| ==--color== |                       Colored text output (default: off) |
 
 </pre>
 
@@ -70,21 +85,21 @@ h1. General notes
 
 NextGenMap consists of four main steps: 
 * Step 1: Indexing the reference genome (only once)
-* Step 2: Identification of possible mapping regions on the reference genome (candidate search)
-* Step 3: Computation of alignment scores for all regions found in step 2 
-* Step 4: Computation of the full alignment for the best scoring region found in step 3
+* Step 2: Identification of possible mapping regions on the reference genome (candidate mapping region (CMR) search)
+* Step 3: Computation of alignment scores for all CMRs found in step 2 
+* Step 4: Computation of the full alignment for the best scoring CMR from step 3
 
-NextGenMap is designed to align short and long Next Generation Sequencing reads. In addition we emphasize the utilization of available hardware. To do so,NextGenMap can use a GPU to reduce runtime. As a consequence the overall architecture of NextGenMap is different from the architecture of CPU only read mapping programs. In order to fully utilize a GPU, a large number (>500,000) alignment (score) computations are required. Therefore, NextGenMap employs two buffers. One for the score computation and another for the alignment calculation. Both buffers are used to "collect" sequences before submitting them to the GPU. Another important point is to avoid idle time on the CPU while sequence alignments are computed on the GPU. These two characteristics directly influence the memory consumption and the CPU usage of NextGenMap.
+NextGenMap is designed to align short and long Next Generation Sequencing reads. NextGenMap can use a GPU to reduce runtime. -As a consequence the overall architecture of NextGenMap is different from the architecture of CPU only read mapping programs. In order to fully utilize a GPU, a large number (>500,000) alignment (score) computations are required. Therefore, NextGenMap employs two buffers. One for the score computation and another for the alignment calculation. Both buffers are used to "collect" sequences before submitting them to the GPU. Another important point is to avoid idle time on the CPU while sequence alignments are computed on the GPU. These two characteristics directly influence the memory consumption and the CPU usage of NextGenMap.- From version 0.4.5 NextGenMap use a different approach that scales better with different kinds of input data.
 
 h2. Memory consumption
 
-The average memory consumption of NextGenMap is 5-6 GB for human Illumina data. However, the memory usage also depends on how many reads are stored in the two buffers. Typically the buffer load is between 0 and 50%. However, if  throughout the program, the number of possible mapping locations is higher than the number of alignments that can be computed, the load of the buffer can reach 100%. In such a case memory usage might be increased by 20% to 30%. If this poses a problem, the best solution is to reduce the number of CPU threads.
+The average memory consumption of NextGenMap (using 4 threads) is 5-7 GB for human Illumina data. -However, the memory usage also depends on how many reads are stored in the two buffers. Typically the buffer load is between 0 and 50%. However, if  throughout the program, the number of possible mapping locations is higher than the number of alignments that can be computed, the load of the buffer can reach 100%. In such a case memory usage might be increased by 20% to 30%. If this poses a problem, the best solution is to reduce the number of CPU threads.-
 
 h2. CPU usage
 
-The average number of threads active during runtime is equal to the number specified threads (-t) by the user. Still, in rare cases NextGenMap may exceed this number due to threads that are responsible for managing the data during runtime.
+-The average number of threads active during runtime is equal to the number specified threads (-t) by the user. Still, in rare cases NextGenMap may exceed this number due to threads that are responsible for managing the data during runtime.-
 
-For example, running NextGenMap using 4 threads (-t 4) on data sets that requires a very thorough search the number of used CPU threads might increase to 6 or above. Please note, if a computer supports the execution of only 4 threads, NextGenMap uses only 4 threads.
+-For example, running NextGenMap using 4 threads (-t 4) on data sets that requires a very thorough search the number of used CPU threads might increase to 6 or above. Please note, if a computer supports the execution of only 4 threads, NextGenMap uses only 4 threads.- From version 0.4.5 on NextGenMap uses a different parallelization approach. Thus, NextGenMap doesn't use more CPU threads than specified by ==-t== anymore. Please note that the number of CPU threads used still influences the memory consumption of NextGenMap. 
 
 h2. Parameter estimation
 
@@ -98,9 +113,12 @@ NextGenMap supports FASTA, FASTQ, SAM and BAM files as input. NextGenMap can als
 
 h3. Paired end data
 
-Currently, NextGenMap only supports paired end data in a single file.
+-Currently, NextGenMap only supports paired end data in a single file.- From version 0.4.5 on NextGenMap supports paired-end data either in two seperate files (use ==-1== and ==-2==) or interleaved in one file (use =-q= and =-p=)
 
-Format:
+IMPORTANT: NextGenMap does not check/compare read names. It assumes that the reads are in the correct order. Thus, the input file must only contain pairs of reads. *Mixing single end and paired end reads is not supported and will corrupt the mapping results.* Please see <a href="#Under">link</a> for more information. If you still want to mix single and paired end data, we suggest concatenating the mapped SAM files together. 
+
+
+The interleaved format looks as following:
 <pre>
 >Read_1/1
 NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
@@ -114,17 +132,18 @@ NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
     .
 </pre>
 
-If you have your paired end data in two files, please use "ngm-utils interleave" to convert them:
+If you want to convert your data to one interleaved file, please use "ngm-utils interleave" to convert them:
 
 <pre>
 ngm-utils interleave -1 forward_reads.fq -2 reverse_reads.fq -o suffled_reads.fq
 </pre>
-  
-IMPORTANT: NextGenMap does not check/compare read names. It assumes that the reads are in the correct order. Thus, the input file must only contain pairs of reads. *Mixing single end and paired end reads is not supported and will corrupt the mapping results.* Please see <a href="#Under">link</a> for more information. If you still want to mix single and paired end data, we suggest concatenating the mapped SAM files together. 
 
+The benefit of using ngm-utils interleave is that the read names of the pairs are checked. If there are reads without a mate present, they will be filtered.
+  
 h2. Output
 
-Currently NextGenMap output is, by default in SAM format. For your convenience BAM output is also supported. NextGenMap, in contrast to many other methods, always reports the MD string.
+Currently NextGenMap output is, by default in SAM format. For your convenience BAM output is also supported.  Please note that currently BAM output is *considerably* slower than SAM. For small genomes mapping can take twice as long when using BAM output. We will address this issue in a later release.
+NextGenMap, in contrast to many other methods, always reports the MD string.
 
 h3. Mapping Quality
 
@@ -141,7 +160,7 @@ h3. Custom SAM Tags
 | *NM* | Number of mismatches in the alignment (does not include insertions and deletions) |
 | *XI* | Identity of the alignment |
 | *X0* | Number of equal scoring hits |
-| *X1* | Number of suboptimal hits found |
+| *X1* | Number of suboptimal hits found (not available in version 0.4.5) |
 | *XE* | Number of supported seeds |
 | *XR* | Number of aligned residues |
 | *MD* | Mismatched and deleted positions/bases |
@@ -150,7 +169,10 @@ h3. Equal scoring mapping positions
 
 If a read aligns to two or more regions on the genome having the same alignment score, NextGenMap randomly pics one position that is reported and sets the mapping quality to zero.
 
-Please note that the possibility to print all equal scoring locations as distinct mappings (one line per location) will be available in the next release.
+-Please note that the possibility to print all equal scoring locations as distinct mappings (one line per location) will be available in the next release.- From version 0.4.5 *for single-end data* on ==-n/--top== can be used to specify how many alignments per reads should be reported. Per default, the top n alignments found are reported also including alignments with a lower score. Note that in many cases (e.g. reads with mapping quality 60) NextGenMap only finds one good alignment. 
+When using ==--strata== NextGenMap will only report the top-scoring alignments (up to n). Reads that have more than n top-scoring alignments will be reported as unmapped. Consequently, using ==--top 1== and ==--strata== will cause NextGenMap to output *only* uniquely mapped reads.
+
+For paired-end data ==-n/--topn== is not supported yet.
 
 h3. Clipping
 
@@ -195,8 +217,8 @@ _Parameter: ==--mode, --corridor, --gpu==_
 
 h2. Paired end mapping
 
-NextGenMap uses paired end information to improve the mapping sensitivity. Currently, NextGenMap only accepts paired-end data in a single file (see <a href="#Paired">link</a>)
-To activate paired-end mapping use the ==-p/--paired== parameter. The parameters ==--min-insert-size== and ==--max-insert== size can be used to specify the expected range of insert size. 
+NextGenMap uses paired end information to improve the mapping sensitivity. -Currently, NextGenMap only accepts paired-end data in a single file (see <a href="#Paired">link</a>)-
+To activate paired-end mapping use the ==-p/--paired== parameter or use ==-1== and ==-2== to specify the input files. The parameters ==--min-insert-size== and ==--max-insert== size can be used to specify the expected range of insert size. 
 
 If NextGenMap is unable to map a pair of reads with the correct orientation and distance both mates will be mapped in single-end mode.
 
