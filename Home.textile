@@ -26,7 +26,7 @@ h2. Changelog:
 h2. Hardware & Software requirements
 
 | *CPU:*            | SSE enabled 64 bit dual-core (quad-core or more recommended)    |
-| *RAM:*            | 8 GB for human (2 GB for genomes < 500 MBp)              |
+| *RAM:*            | 8 GB for human (4 GB for genomes < 500 MBp)              |
 | *GPU (optional):* | CUDA (Nvidia) or ATI Stream Technology (ATI) enabled     |
 | *OS:*             | Linux (OpenSUSE with gcc 4.3.4 or Ubuntu 12.04 with gcc 4.6 recommended)              |
 | *Software:*       | cmake  |
