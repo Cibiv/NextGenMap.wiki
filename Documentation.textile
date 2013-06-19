@@ -75,8 +75,8 @@ h2. Understanding the command line output:
 | *Mapped:* | Number of already mapped reads |
 | *CMR/R:* | Average number of CMRs found for one read |
 | *CS:*     | Number of bits used for hashing positions (first), 
-Number of overflows in the last candidate search (CS) batch (second)\
-| *Time: * | Time spent on identifying CMRs (first), computing scores (second) and computing alignments and print results (third) for the most recent batch of reads |
+Number of overflows in the last candidate search (CS) batch (second)|
+| *Time:* | Time spent on identifying CMRs (first), computing scores (second) and computing alignments and printing results (third) for the most recent batch of reads |
 | *Pairs:*  | Percentage of pairs NextGenMap was able to align with correct orientation and distance (first), 
 average insert size (second) |
 
