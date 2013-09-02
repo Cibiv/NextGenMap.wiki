@@ -36,13 +36,13 @@ The last line of the NextGenMap output should look like this:
 In order to set the necessary environment variables, NextGenMap uses a wrapper script (ngm) to call the actual program (ngm-core). Due to this it is currently not supported to use more than one soft link on ngm.
 
 For example:
-<pre>ln -s /home/xxx/NextGenMap/bin/ngm-0.4.4/ngm /usr/bin/ngm-0.4.4
-ngm-0.4.4
+<pre>ln -s /home/xxx/NextGenMap/bin/ngm-0.4.6/ngm /usr/bin/ngm-0.4.6
+ngm-0.4.6
 </pre>
 
 will work, but
-<pre>ln -s /home/xxx/NextGenMap/bin/ngm-0.4.4/ngm /usr/bin/ngm-0.4.4
-ln -s /usr/bin/ngm-0.4.4 /usr/bin/ngm
+<pre>ln -s /home/xxx/NextGenMap/bin/ngm-0.4.6/ngm /usr/bin/ngm-0.4.6
+ln -s /usr/bin/ngm-0.4.6 /usr/bin/ngm
 ngm
 </pre>
 
