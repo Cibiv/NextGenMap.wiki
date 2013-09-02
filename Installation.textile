@@ -24,8 +24,12 @@ To test NextGenMap try:
 
 <pre>wget http://www.cibiv.at/~philipp_/files/ngm-testseq.tgz
 tar xvzf ngm-testseq.tgz
+
+#For NextGenMap 0.4.4 or lower
 ./ngm-utils interleave -1 dh10b_ecoli.fasta_1.fastq -2 dh10b_ecoli.fasta_2.fastq -o dh10b_ecoli.fasta_all.fastq
 ./ngm -r dh10b_ecoli.fasta -q dh10b_ecoli.fasta_all.fastq -o test.sam -p
+#For NextGenMap 0.4.5 and higher
+./ngm -r dh10b_ecoli.fasta -1 dh10b_ecoli.fasta_1.fastq -2  dh10b_ecoli.fasta_2.fastq -o test.sam
 </pre>
 
 The last line of the NextGenMap output should look like this:
