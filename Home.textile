@@ -83,10 +83,11 @@ ngm -r reference-sequence.fa
 
 h2. Known issues
 
+* The length of a line in a input FASTA file must not exceed 4096 bp.
+
+*Solved:*
 -NextGenMap doesn't work with AMD-APP-SDK v2.7. Please use v2.8 instead.- _AMD APP SDK installation is now done automatically when building NextGenMap_
 
 -The error message "FATAL: Module fglrx not found." can be ignored. It will be removed in one of the next AMD APP SDK releases (http://devgurus.amd.com/message/1286600)- _NextGenMap now uses APP SDK 2.8.1_
-
-The length of a line in a input FASTA file must not exceed 4096 bp.
 
 *_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at!_*
