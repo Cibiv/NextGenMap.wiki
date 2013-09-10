@@ -86,8 +86,6 @@ The length of a line in a input FASTA file must not exceed 4096 bp.
 
 h2. Please cite
 
-Upcoming.
-
-
+"F.J. Sedlazecke, P. Reschenedere, and A. von Haeseler (2013) NextGenMap: Fast and accurate read mapping in highly polymorphic genomes. Bioinformatics, accepted.":http://bioinformatics.oxfordjournals.org/content/early/2013/08/30/bioinformatics.btt468
 
 *_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at!_*
