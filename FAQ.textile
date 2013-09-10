@@ -1,3 +1,11 @@
+*Q: What is the max. number of mismatches NextGenMap can handel?*
+
+A: Unlike other mappers NextGenMap doesn't have a fixed upper limit for mismatches. With default settings NextGenMap can map each read that has at least one stretch of 13bp in common with the reference. However, per default NextGenMap only reports a read as mapped if more than 50% of the bases of the read could be mapped and the alignment has an identity higher than 65%.
+
+*Q: I have a read that matches the reference sequence perfectly, why does NextGenMap not map the read?*
+
+A: NextGenMap excludes all k-mers that occur more than 1,000 times in the reference genome. If a read only consist of k-mers that occur more than 1,000 times on the genome NextGenMap won't map it.
+
 *Q: Will NextGenMap run on a desktop computer?*
 
 
