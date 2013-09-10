@@ -9,6 +9,11 @@ h2. Download
 Current release: 0.4.6 ("tar":https://github.com/Cibiv/NextGenMap/archive/0.4.6.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/0.4.6.zip)
 If you experience problems with the current release please try switching back to version 0.4.4 ("tar":https://github.com/Cibiv/NextGenMap/archive/0.4.4.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/0.4.4.zip)
 
+h2. Please cite
+
+"F.J. Sedlazecke, P. Reschenedere, and A. von Haeseler (2013) NextGenMap: Fast and accurate read mapping in highly polymorphic genomes. Bioinformatics, accepted.":http://bioinformatics.oxfordjournals.org/content/early/2013/08/30/bioinformatics.btt468
+
+
 h2. Changelog:
 * 0.4.6: Set upper limit for max. number of reference sequences to 32,000 (will be increased in next version), switched to AMD APP SDK 2.8.1, fixed minor issue in ngm-utils
 * 0.4.5: Changed how NextGenMap handles multiple threads. This might cause problems. If you experience problems please switch back to 0.4.4!, changed default values for match, mismatch and gap penalties.
@@ -83,9 +88,5 @@ NextGenMap doesn't work with AMD-APP-SDK v2.7. Please use v2.8 instead.
 The error message "FATAL: Module fglrx not found." can be ignored. It will be removed in one of the next AMD APP SDK releases (http://devgurus.amd.com/message/1286600)
 
 The length of a line in a input FASTA file must not exceed 4096 bp.
-
-h2. Please cite
-
-"F.J. Sedlazecke, P. Reschenedere, and A. von Haeseler (2013) NextGenMap: Fast and accurate read mapping in highly polymorphic genomes. Bioinformatics, accepted.":http://bioinformatics.oxfordjournals.org/content/early/2013/08/30/bioinformatics.btt468
 
 *_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at!_*
