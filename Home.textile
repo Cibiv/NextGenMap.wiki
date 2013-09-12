@@ -60,14 +60,14 @@ ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4 -g
 </pre>
 
 Paired-end mapping using four CPU threads for the candidate search:
--(For preparing your paired end data see [[here|Documentation]])- _Only required for version >=0.4.4_
+-For preparing your paired end data see [[here|Documentation]]- _Only required for version >=0.4.4_
 
 <pre>
 ngm -r reference-sequence.fa -1 forward_reads.fq -2 reverse_reads.fq -o results.sam -t 4 -p
 </pre>
 
 Paired-end mapping using four CPU threads for the candidate search and the GPU for alignment computation:
--(For preparing your paired end data see [[here|Documentation]])-_Only required for version >=0.4.4_
+-For preparing your paired end data see [[here|Documentation]]- _Only required for version >=0.4.4_
 
 <pre>
 ngm -r reference-sequence.fa -1 forward_reads.fq -2 reverse_reads.fq -o results.sam -t 4 -p -g
