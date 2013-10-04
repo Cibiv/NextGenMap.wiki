@@ -9,7 +9,7 @@ sudo apt-get install build-essential</pre>
 To build NextGenMap type:
 <pre>wget https://github.com/Cibiv/NextGenMap/archive/v0.4.8.tar.gz -O NextGenMap-v0.4.8.tar.gz
 tar xvfz NextGenMap-v0.4.8.tar.gz
-cd NextGenMap-v0.4.8/
+cd NextGenMap-0.4.8/
 mkdir -p build/release
 cd build/release/
 cmake ../..
