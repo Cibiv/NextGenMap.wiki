@@ -18,7 +18,7 @@ make
 cd ../../bin/ngm*
 ./ngm</pre>
 
-Please note that NextGenMap doesn't follow the typically make/make install approach. Instead running make creates an directory called ngm-0.x.x in the bin folder that contains all files required to run NextGenMap. To use NextGenMap add this folder to your PATH environment variable. If you want to move NextGenMap to a different location please move the whole folder!
+Please note that NextGenMap doesn't follow the typical make/make install approach. Instead running make creates an directory called ngm-0.x.x in the bin folder that contains all files required to run NextGenMap. To use NextGenMap add this folder to your PATH environment variable. If you want to move NextGenMap to a different location please move the whole folder!
 
 To test NextGenMap try:
 
