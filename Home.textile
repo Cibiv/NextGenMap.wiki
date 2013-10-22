@@ -6,7 +6,7 @@ NextGenMap is a flexible and fast read mapping program that is more than twice a
 
 h2. Download
 
-Current release: 0.4.9 ("tar":https://github.com/Cibiv/NextGenMap/archive/v0.4.8.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/v0.4.8.zip)
+Current release: 0.4.9 ("tar":https://github.com/Cibiv/NextGenMap/archive/v0.4.9.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/v0.4.9.zip)
 Older releases: "see here":http://github.com/Cibiv/NextGenMap/releases
 <!--If you experience problems with the current release please try switching back to version 0.4.4 ("tar":https://github.com/Cibiv/NextGenMap/archive/0.4.4.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/0.4.4.zip)-->
 
