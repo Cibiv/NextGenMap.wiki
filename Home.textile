@@ -16,6 +16,7 @@ h2. Please cite
 
 
 h2. Changelog:
+* 0.4.9: libStatGen source code added to project, alignment batch size reduced to fix "Unable to create buffer" error, max length of help text set to 80
 * 0.4.8: *32k limit for number of reference sequences removed*, endfree alignments fixed for reads with very low similarity to the reference, placement of gaps in endfree alignments changed to match gap placement in local alignments, paired-end BAM output fixed, number of written lines output fixed, fixed opencl/lib folder permission problem, --no-progress parameter added (suppress NextGenMap progress output)
 * 0.4.7: Added --skip-save parameter, Added --no-unal parameter
 * 0.4.6: Set upper limit for max. number of reference sequences to 32,000 (will be increased in next version), switched to AMD APP SDK 2.8.1, fixed minor issue in ngm-utils
