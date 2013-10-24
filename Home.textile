@@ -85,12 +85,15 @@ ngm -r reference-sequence.fa
 
 h2. Known issues
 
-* Error message "error while loading shared libraries: libOpenCL.so.1: cannot open shared object file: No such file or directory" when running NextGenMap
-_This can be fixed by changing the permissions of the opencl/lib folder: chmod a+rx ngm-0.4.6/opencl/lib/_
+* NextGenMap falsely interprets negative values on the command line as parameters. e.g. "--score-mismatch -1" will cause an "Argument missing for parameter" error.
+*Workarround:* create a config file (e.g. config.txt) add "score_mismatch = -1" and call NextGenMap with -c config.txt
 
 * The length of a line in a input FASTA file must not exceed 4096 bp.
 
 *Solved:*
+* Error message "error while loading shared libraries: libOpenCL.so.1: cannot open shared object file: No such file or directory" when running NextGenMap
+_This can be fixed by changing the permissions of the opencl/lib folder: chmod a+rx ngm-0.4.6/opencl/lib/_
+
 * -NextGenMap doesn't work with AMD-APP-SDK v2.7. Please use v2.8 instead.- _AMD APP SDK installation is now done automatically when building NextGenMap_
 
 * -The error message "FATAL: Module fglrx not found." can be ignored. It will be removed in one of the next AMD APP SDK releases (http://devgurus.amd.com/message/1286600)- _NextGenMap now uses APP SDK 2.8.1_
