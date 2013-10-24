@@ -12,8 +12,9 @@ Older releases: "see here":http://github.com/Cibiv/NextGenMap/releases
 
 h2. Please cite
 
-"F.J. Sedlazeck, P. Rescheneder, and A. von Haeseler (2013) NextGenMap: Fast and accurate read mapping in highly polymorphic genomes. Bioinformatics, accepted.":http://bioinformatics.oxfordjournals.org/content/early/2013/08/30/bioinformatics.btt468
-
+Fritz J. Sedlazeck, Philipp Rescheneder, and Arndt von Haeseler
+NextGenMap: fast and accurate read mapping in highly polymorphic genomes
+Bioinformatics (2013) 29 (21): 2790-2791 first published online August 23, 2013 doi:10.1093/bioinformatics/btt468
 
 h2. Changelog:
 * 0.4.9: libStatGen source code added to project, alignment batch size reduced to fix "Unable to create buffer" error, max length of help text set to 80
