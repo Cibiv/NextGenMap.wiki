@@ -13,7 +13,7 @@ Older releases: "see here":http://github.com/Cibiv/NextGenMap/releases
 h2. Please cite
 
 Fritz J. Sedlazeck, Philipp Rescheneder, and Arndt von Haeseler
-NextGenMap: fast and accurate read mapping in highly polymorphic genomes
+"NextGenMap: fast and accurate read mapping in highly polymorphic genomes":http://bioinformatics.oxfordjournals.org/content/29/21/2790.abstract
 Bioinformatics (2013) 29 (21): 2790-2791 first published online August 23, 2013 doi:10.1093/bioinformatics/btt468
 
 h2. Changelog:
