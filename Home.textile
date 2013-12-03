@@ -8,7 +8,7 @@ h2. Download
 
 *Due to changes on the AMD APP SDK download page building NextGenMap fails at the moment. We are working on resolving this issue as fast as possible!*
 
-Current release: 0.4.9 ("tar":https://github.com/Cibiv/NextGenMap/archive/v0.4.9.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/v0.4.9.zip)
+Current release: 0.4.10 ("tar":https://github.com/Cibiv/NextGenMap/archive/v0.4.10.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/v0.4.10.zip)
 Older releases: "see here":http://github.com/Cibiv/NextGenMap/releases
 <!--If you experience problems with the current release please try switching back to version 0.4.4 ("tar":https://github.com/Cibiv/NextGenMap/archive/0.4.4.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/0.4.4.zip)-->
 
@@ -17,6 +17,7 @@ h2. Please cite
 Fritz J. Sedlazeck, Philipp Rescheneder, and Arndt von Haeseler "NextGenMap: fast and accurate read mapping in highly polymorphic genomes.":http://bioinformatics.oxfordjournals.org/content/29/21/2790.abstract Bioinformatics (2013) 29 (21): 2790-2791 first published online August 23, 2013 doi:10.1093/bioinformatics/btt468
 
 h2. Changelog:
+* 0.4.10: When using SAM/BAM as input the strand of the reads is now taken into account, In paired end mode the alignment filter is now applied to both mates individually, When using FASTA/Q as input in paired end mode NextGenMap now removes /1 and /2 which marks the right and the left mate from the names when writing SAM/BAM files, The AMD APP SDK required to run OpenCL code is now part of the project, LibSatGen library was removed from the source code.
 * 0.4.9: libStatGen source code added to project, alignment batch size reduced to fix "Unable to create buffer" error, max length of help text set to 80
 * 0.4.8: *32k limit for number of reference sequences removed*, endfree alignments fixed for reads with very low similarity to the reference, placement of gaps in endfree alignments changed to match gap placement in local alignments, paired-end BAM output fixed, number of written lines output fixed, fixed opencl/lib folder permission problem, --no-progress parameter added (suppress NextGenMap progress output)
 * 0.4.7: Added --skip-save parameter, Added --no-unal parameter
