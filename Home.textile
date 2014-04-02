@@ -16,7 +16,7 @@ Fritz J. Sedlazeck, Philipp Rescheneder, and Arndt von Haeseler "NextGenMap: fas
 
 h2. Changelog:
 
-see "here":https://github.com/Cibiv/NextGenMap/releases or [here:Changelog (old)] for older releases
+see "here":https://github.com/Cibiv/NextGenMap/releases or [[here:Changelog (old)]] for older releases
 
 h2. Hardware & Software requirements
 
