@@ -7,9 +7,9 @@ For example on Ubuntu use:
 sudo apt-get install build-essential</pre>
 
 To build NextGenMap type:
-<pre>wget https://github.com/Cibiv/NextGenMap/archive/v0.4.11.tar.gz -O NextGenMap-0.4.11.tar.gz
-tar xvfz NextGenMap-0.4.11.tar.gz
-cd NextGenMap-0.4.11/
+<pre>wget https://github.com/Cibiv/NextGenMap/archive/v0.4.12.tar.gz -O NextGenMap-0.4.12.tar.gz
+tar xvfz NextGenMap-0.4.12.tar.gz
+cd NextGenMap-0.4.12/
 mkdir -p build/release
 cd build/release/
 cmake ../..
