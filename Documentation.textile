@@ -155,7 +155,7 @@ ASs ... alignment score of second best alignment
 
 h3. Custom SAM Tags
 
-| *AS* | Alignment sore |
+| *AS* | Alignment score |
 | *NM* | Number of mismatches in the alignment (does not include insertions and deletions) |
 | *XI* | Identity of the alignment |
 | *X0* | Number of equal scoring hits |
