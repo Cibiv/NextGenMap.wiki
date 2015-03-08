@@ -58,7 +58,7 @@ If you wan't to use a Nvidia GPU to speedup the mapping, please install the most
 
 Since Nvidia changed the names of the OpenCL libraries recently please execute the following command after installing the driver:
 
-<pre>cp /etc/OpenCL/vendors/nvidia.icd <ngm source directory>/bin/ngm-0.4.4/opencl/vendor/nvidia.icd </pre>
+<pre>cp /etc/OpenCL/vendors/nvidia.icd <ngm source directory>/bin/ngm-<ngm version number>/opencl/vendor/nvidia.icd </pre>
 
 To tell NextGenMap to use the GPU use the -g parameter.
 
