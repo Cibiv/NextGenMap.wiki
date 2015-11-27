@@ -3,7 +3,7 @@
 h1. Command line interface
 
 <pre>
-Usage:  ngm [-c <path>] -q <reads> -r <reference> -o <output> [parameter]
+Usage:  ngm [-c <path>] -q <reads> -r <reference> [-o <output>] [parameter]
 </pre>
 
 h3. Input/Output:
@@ -11,8 +11,8 @@ h3. Input/Output:
 ***
 
 |==-c/--config <path>==| Path to the config file. The config file contains all advanced options. If this parameter is omitted, default values will be used.|
-|==-r/ --reference <path>== |Path to the reference genome (format: (gzipped) FASTA). NGM will preprocess the reference file if no other option is given.|
-|==-q/ --query <path>== | Path to the read file. Path to the read file. If the file contains interleaved mates use ==-p/--paired==. Valid input formats are: (gzipped) FASTA/Q, SAM/BAM. |
+|==-r/ --ref <path>== |Path to the reference genome (format: (gzipped) FASTA). NGM will preprocess the reference file if no other option is given.|
+|==-q/ --qry <path>== | Path to the read file. Path to the read file. If the file contains interleaved mates use ==-p/--paired==. Valid input formats are: (gzipped) FASTA/Q, SAM/BAM. |
 |==-1/--qry1 <path>==   | Path to the read file containing mates 1. Valid input formats are: FASTA/Q (gzipped), SAM/BAM |
 |==-2/--qry2 <path>==   | Path to the read file containing mates 2. Valid input formats are: FASTA/Q (gzipped), SAM/BAM |
 |==-p/ --paired== | Input data is paired end. (default: single end) |
@@ -53,12 +53,12 @@ h3. Advanced settings:
 | ==-C/--max-consec-indels &lt;int&gt;== | Maximum number of consecutive indels allowed. (default: estimated from input) |
 | ==--fast-pairing== |                Mates are mapped individually. If the best alignments for the mates give a proper pair they are marked as paired in the output. If not they are reported as broken pair. |
 | ==--pair-score-cutoff &lt;0-1&gt;== |     All pairs with a score in the range [top score; top score * pair-score-cutoff] are considered equal scoring pairs. For equal scoring pairs insert-size is used to break the ties (default: 0.9). |
-| ==--score-match &lt;int&gt;== |           Match Score (default: 10, bs-mapping: 4) |
-| ==--score-mismatch &lt;int&gt;== |        Mismatch Score (default: -15, bs-mapping: -2) |
-| ==--score-gap-read &lt;int&gt;== |        Gap score in read (default: -20, bs-mapping: -10) |
-| ==--score-gap-ref &lt;int&gt;== |         Gap score in reference (default: -20, bs-mapping: -10) |
-| ==--score-match-tt &lt;int&gt;== |        Only for bs-mapping (default: 4) |
-| ==--score-match-tc &lt;int&gt;== |        Only for bs-mapping (default: 4) |
+| ==--match-bonus &lt;int&gt;== |           Match score (default: 10, affine: 10, bs-mapping: 4) |
+| ==--mismatch-penatly &lt;int&gt;== |        Mismatch penalty (default: 15, affine: 15, bs-mapping: 2) |
+| ==--gap-read-penalty &lt;int&gt;== |        Penalty for a gap in the read (default: 20, affine: 33, bs-mapping: 10) |
+| ==--gap-ref-penalty &lt;int&gt;== |         Penalty for a gap in the reference (default: 20, affine: 33, bs-mapping: 10)|
+| ==--match-bonus-tt &lt;int&gt;== |        Only for bs-mapping (default: 4) |
+| ==--match-bonus-tc &lt;int&gt;== |        Only for bs-mapping (default: 4) |
 | ==--color== |                       Colored text output (default: off) |
 
 </pre>
