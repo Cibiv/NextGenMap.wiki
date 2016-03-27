@@ -1,4 +1,4 @@
-*_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at!_*
+*_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@jhu.edu or philipp.rescheneder@univie.ac.at!_*
 
 h2. What is NextGenMap (NGM)?
 
