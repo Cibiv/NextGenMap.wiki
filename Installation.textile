@@ -7,15 +7,15 @@ For example on Ubuntu use:
 sudo apt-get install build-essential</pre>
 
 To build NextGenMap type:
-<pre>wget https://github.com/Cibiv/NextGenMap/archive/v0.4.12.tar.gz -O NextGenMap-0.4.12.tar.gz
-tar xvfz NextGenMap-0.4.12.tar.gz
-cd NextGenMap-0.4.12/
-mkdir -p build/release
-cd build/release/
-cmake ../..
+<pre>wget https://github.com/Cibiv/NextGenMap/archive/0.5.0.tar.gz -O NextGenMap-0.5.0.tar.gz
+tar xzvf NextGenMap-0.5.0.tar.gz
+cd NextGenMap-0.5.0/
+mkdir -p build/
+cd build/
+cmake ..
 make
 
-cd ../../bin/ngm*
+cd ../bin/ngm*
 ./ngm</pre>
 
 Please note that NextGenMap doesn't follow the typical make/make install approach. Instead running make creates a directory called ngm-0.x.x in the bin folder that contains all files required to run NextGenMap. To use NextGenMap add this folder to your PATH environment variable. If you want to move NextGenMap to a different location please move the whole folder!
