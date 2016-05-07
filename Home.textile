@@ -22,7 +22,7 @@ tar xvzf ngm-testseq.tgz
 docker run -m 8g -v $(pwd):/data -ti philres/nextgenmap ngm -r /data/dh10b_ecoli.fasta -1 /data/dh10b_ecoli.fasta_1.fastq -2 /data/dh10b_ecoli.fasta_2.fastq -o /data/dh10b_ecoli.fasta_mapped_ngm.sam
 </pre>
 
-*_Please note, that docker support is still in the testing phase. If you notice any problems, please let us know!_*
+*_Please note, that docker support is still experimental. If you notice any problems, please let us know!_*
 
 
 h2. Quick start
