@@ -1,5 +1,3 @@
-*_This documentation is still in an early stage. If you have any problems/questions/comments please don't hesitate to contact fritz.sedlazeck@jhu.edu or philipp.rescheneder@univie.ac.at!_*
-
 h2. What is NextGenMap (NGM)?
 
 NextGnMap is a flexible highly sensitive short read mapping tool that handles much higher mismatch rates than comparable algorithms while still outperforming them in terms of runtime. This allows analysing large scale datasets even with increased SNP rates or higher error rates (e.g. caused by specialized experimental protocols) and avoids biases caused by highly variable regions in the genome.
