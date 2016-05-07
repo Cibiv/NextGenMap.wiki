@@ -1,5 +1,3 @@
-With version 0.4.4 building NextGenMap has been simplified. All necessary dependencies are now part of the NextGenMap source code. If you want to build an older version please see "here":https://github.com/Cibiv/NextGenMap/wiki/Installation#building-ngm-043-or-lower.
-
 In order to build NextGenMap only "cMake":http://www.cmake.org/ (>=2.8) and g++ are required. Typically these tools should be already available on your computer. If not, please install them.
 
 For example on Ubuntu use:
