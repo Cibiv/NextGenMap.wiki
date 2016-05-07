@@ -12,6 +12,19 @@ h2. How to build NGM from source?
 
 see [[Installation|Installation]]
 
+h3. Running NextGenMap with "Docker":https://www.docker.com/what-docker
+
+If you have docker installed on your system you can run NextGenMap using the following command. Installing NextGenMap is not necessary in this case!
+
+<pre>
+wget http://www.cibiv.at/~philipp_/files/ngm-testseq.tgz
+tar xvzf ngm-testseq.tgz
+docker run -m 8g -v $(pwd):/data -ti philres/nextgenmap ngm -r /data/dh10b_ecoli.fasta -1 /data/dh10b_ecoli.fasta_1.fastq -2 /data/dh10b_ecoli.fasta_2.fastq -o /data/dh10b_ecoli.fasta_mapped_ngm.sam
+</pre>
+
+*_Please note, that docker support is still in the testing phase. If you notice any problems, please let us know!_*
+
+
 h2. Quick start
 
 Single-end mapping using four CPU threads and SAM as output format:
@@ -62,21 +75,8 @@ h2. Hardware & Software requirements
 | *CPU:*            | SSE enabled 64 bit dual-core (quad-core or more recommended)    |
 | *RAM:*            | 8 GB for human (4 GB for genomes < 500 MBp)              |
 | *GPU (optional):* | CUDA (Nvidia) or ATI Stream Technology (ATI) enabled     |
-| *OS:*             | Linux (OpenSUSE with gcc 4.3.4 or Ubuntu 12.04 with gcc 4.6 recommended)              |
+| *OS:*             | Linux, Mac OSX (experimental) or Docker (supports all OS)              |
 | *Software:*       | cmake  |
-
-h2. Running NextGenMap with "Docker":https://www.docker.com/what-docker
-
-If you have docker installed on your system you can run NextGenMap using the follwoing command. Installing NextGenMap is not necessary in this case!
-
-<pre>
-wget http://www.cibiv.at/~philipp_/files/ngm-testseq.tgz
-tar xvzf ngm-testseq.tgz
-docker run -m 8g -v $(pwd):/data -ti philres/nextgenmap ngm -r /data/dh10b_ecoli.fasta -1 /data/dh10b_ecoli.fasta_1.fastq -2 /data/dh10b_ecoli.fasta_2.fastq -o /data/dh10b_ecoli.fasta_mapped_ngm.sam
-</pre>
-
-*_Please note, that docker support is still in the testing phase. If you notice any problems, please let us know!_*
-
 
 h2. Known issues
 
