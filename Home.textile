@@ -14,20 +14,20 @@ see [[Installation|Installation]]
 
 h2. Quick start
 
-Single-end mapping using four CPU threads for the candidate search:
+Single-end mapping using four CPU threads and SAM as output format:
 
 <pre>
 ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4
 </pre>
 
 
-Single-end mapping using four CPU threads for the candidate search and the GPU for alignment computation:
+Single-end mapping using four CPU threads and the GPU for alignment computation:
 
 <pre>
 ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4 -g
 </pre>
 
-Paired-end mapping using four CPU threads for the candidate search:
+Paired-end mapping using four CPU threads:
 -For preparing your paired end data see [[here|Documentation]]- _Only required for version <=0.4.4_
 
 <pre>
