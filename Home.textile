@@ -40,6 +40,7 @@ ngm -r reference-sequence.fa -1 forward_reads.fq -2 reverse_reads.fq -o results.
 </pre>
 
 Index the genome only:
+
 <pre>
 ngm -r reference-sequence.fa
 </pre>
