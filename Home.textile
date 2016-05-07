@@ -58,7 +58,7 @@ Index the genome only:
 ngm -r reference-sequence.fa
 </pre>
 
-h2. How to use NGM?
+h2. How to use NextGenMap?
 
 see [[here|Documentation]] for the documentation and [[FAQ|FAQ]] for frequently asked questions.
 
