@@ -82,6 +82,7 @@ h2. Known issues
 
 * The length of a line in a input FASTA file must not exceed 4096 bp.
 * Using BAM as output (-b) can slow down mapping.
+*Workarround:* Use SAM output and pipe it directly to samtools. ngm -r <ref> -q <read> | samtools view -Sb - > output.bam
 
 *Solved:*
 * NextGenMap falsely interprets negative values on the command line as parameters. e.g. "--score-mismatch -1" will cause an "Argument missing for parameter" error.
