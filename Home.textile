@@ -12,7 +12,7 @@ h2. How to build NGM from source?
 
 see [[Installation|Installation]]
 
-h3. Running NextGenMap with "Docker":https://www.docker.com/what-docker
+*Running NextGenMap with "Docker":https://www.docker.com/what-docker*
 
 If you have docker installed on your system you can run NextGenMap using the following command. Installing NextGenMap is not necessary in this case!
 
