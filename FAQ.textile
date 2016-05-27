@@ -1,4 +1,4 @@
-*Q: What is the max. number of mismatches NextGenMap can handel?*
+*Q: What is the max. number of mismatches NextGenMap can handle?*
 
 A: NextGenMap doesn't have a fixed upper limit for mismatches. With default settings NextGenMap can map each read that has at least one stretch of 13bp in common with the reference. However, per default NextGenMap only reports a read as mapped if more than 50% of the bases of the read could be mapped and the alignment has an identity higher than 65%.
 
@@ -24,11 +24,11 @@ A: Use the @-g/--gpu@ parameter. Please see [[Documentation|Documentation]] for 
 
 *Q: I have a question/comment/problem/suggestion. Who should I contact?*
 
-A: Please contact either fritz.sedlazeck@univie.ac.at or philipp.rescheneder@univie.ac.at
+A: Please contact either fritz.sedlazeck@gmail.com or philipp.rescheneder@univie.ac.at
 
 *Q: What are the most sensitive settings for NextGenMap?*
 
 A: Parameters: @ngm --kmer-skip 0 -s 0.0@
 
-With these settings NextGenMap will use all the seed words present in the genome to build the index. In addition one seed word match is enough to consider a region on the genome a possible mapping region. Therefore, these settings will *dramatically* increase runtime and only work for small genomes.
+With these settings NextGenMap will use all the seed words present in the genome to build the index. In addition, one seed word match is enough to consider a region on the genome a possible mapping region. Therefore, these settings will *dramatically* increase runtime and only work for small genomes.
 Please note that we don't recommend using these settings.
