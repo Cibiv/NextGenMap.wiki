@@ -10,11 +10,18 @@ Older releases: "see here":http://github.com/Cibiv/NextGenMap/releases
 
 h2. How to build NGM from source?
 
+*Running NextGenMap on Linux
+
 see [[Installation|Installation]]
 
 *Running NextGenMap with "Docker":https://www.docker.com/what-docker*
 
 If you have docker installed on your system you can run NextGenMap using the following command. Installing NextGenMap is not necessary in this case!
+
+*Running NextGenMap on Windows 10 (bash subsystem)
+
+With the newest update for Windows 10 (anniversary update), Microsoft added the Ubuntu subsystem to Windows.
+To run NextGenMap on Windows 10, install all updates (including the anniversary update) start "bash" and follow the [[Installation|Installation]] instruction for Linux.
 
 <pre>
 wget http://www.cibiv.at/~philipp_/files/ngm-testseq.tgz
