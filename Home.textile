@@ -1,20 +1,55 @@
-h2. What is NextGenMap (NGM)?
+h2. What is NextGenMap?
 
 NextGenMap is a flexible highly sensitive short read mapping tool that handles much higher mismatch rates than comparable algorithms while still outperforming them in terms of runtime. This allows analysing large scale datasets even with increased SNP rates or higher error rates (e.g. caused by specialized experimental protocols) and avoids biases caused by highly variable regions in the genome.
 
+h2. Quick start
+
+*Install using conda:*
+<pre><code>conda install nextgenmap</code></pre> If you do not want to use conda, build NextGenMap from source or use the docker image (see below).
+
+*Single-end mapping using four CPU threads and SAM as output format:*
+<pre>ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4</pre>
+
+*Single-end mapping using four CPU threads and the GPU for alignment computation:*
+
+<pre>
+ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4 -g
+</pre>
+
+*Paired-end mapping using four CPU threads:*
+
+<pre>
+ngm -r reference-sequence.fa -1 forward_reads.fq -2 reverse_reads.fq -o results.sam -t 4
+</pre>
+
+*Paired-end mapping using four CPU threads for the candidate search and the GPU for alignment computation:*
+<pre>ngm -r reference-sequence.fa -1 forward_reads.fq -2 reverse_reads.fq -o results.sam -t 4 -g</pre>
+
+*Index the genome only:*
+
+<pre>
+ngm -r reference-sequence.fa
+</pre>
+
 h2. Download
 
-Current release: 0.5.0 ("tar":https://github.com/Cibiv/NextGenMap/archive/0.5.0.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/0.5.0.zip)
+Current release: 0.5.2 ("tar":https://github.com/Cibiv/NextGenMap/archive/v0.5.2.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/v0.5.2.zip)
 Older releases: "see here":http://github.com/Cibiv/NextGenMap/releases
 <!--If you experience problems with the current release please try switching back to version 0.4.4 ("tar":https://github.com/Cibiv/NextGenMap/archive/0.4.4.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/0.4.4.zip)-->
 
-h2. How to build NGM from source?
+h2. Building NextGenMap from source?
 
-*Running NextGenMap on Linux*
+*Building NextGenMap on Linux and Mac OSX*
 
 see [[Installation|Installation]]
 
-*Running NextGenMap with "Docker":https://www.docker.com/what-docker*
+*Running NextGenMap on Windows 10 (bash subsystem)*
+
+With the newest update for Windows 10 (anniversary update), Microsoft added the Ubuntu subsystem to Windows.
+To run NextGenMap on Windows 10, install all updates (including the anniversary update) start "bash" and follow the [[Installation|Installation]] instruction for Linux.
+
+
+h2. Running NextGenMap with "Docker":https://www.docker.com/what-docker
 
 If you have docker installed on your system you can run NextGenMap using the following command. Installing NextGenMap is not necessary in this case!
 <pre>
@@ -24,44 +59,6 @@ docker run -m 8g -v $(pwd):/data -ti philres/nextgenmap ngm -r /data/dh10b_ecoli
 </pre>
 
 *_Please note, that docker support is still experimental. If you notice any problems, please let us know!_*
-
-*Running NextGenMap on Windows 10 (bash subsystem)*
-
-With the newest update for Windows 10 (anniversary update), Microsoft added the Ubuntu subsystem to Windows.
-To run NextGenMap on Windows 10, install all updates (including the anniversary update) start "bash" and follow the [[Installation|Installation]] instruction for Linux.
-
-h2. Quick start
-
-Single-end mapping using four CPU threads and SAM as output format:
-
-<pre>
-ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4
-</pre>
-
-
-Single-end mapping using four CPU threads and the GPU for alignment computation:
-
-<pre>
-ngm -q reads.fastq -r reference-sequence.fa -o results.sam -t 4 -g
-</pre>
-
-Paired-end mapping using four CPU threads:
-
-<pre>
-ngm -r reference-sequence.fa -1 forward_reads.fq -2 reverse_reads.fq -o results.sam -t 4
-</pre>
-
-Paired-end mapping using four CPU threads for the candidate search and the GPU for alignment computation:
-
-<pre>
-ngm -r reference-sequence.fa -1 forward_reads.fq -2 reverse_reads.fq -o results.sam -t 4 -g
-</pre>
-
-Index the genome only:
-
-<pre>
-ngm -r reference-sequence.fa
-</pre>
 
 h2. How to use NextGenMap?
 
