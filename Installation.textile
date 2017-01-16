@@ -5,7 +5,7 @@ For example on Ubuntu use:
 sudo apt-get install build-essential</pre>
 
 To build NextGenMap type:
-<pre>wget https://github.com/Cibiv/NextGenMap/archive/0.5.2.tar.gz -O NextGenMap-0.5.2.tar.gz
+<pre>wget https://github.com/Cibiv/NextGenMap/archive/v0.5.2.tar.gz -O NextGenMap-0.5.2.tar.gz
 tar xzvf NextGenMap-0.5.2.tar.gz
 cd NextGenMap-0.5.2/
 mkdir -p build/
