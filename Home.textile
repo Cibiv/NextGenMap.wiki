@@ -52,11 +52,9 @@ To run NextGenMap on Windows 10, install all updates (including the anniversary 
 h2. Running NextGenMap with "Docker":https://www.docker.com/what-docker
 
 If you have docker installed on your system you can run NextGenMap using the following command. Installing NextGenMap is not necessary in this case!
-<pre>
-wget http://www.cibiv.at/~philipp_/files/ngm-testseq.tgz
+<pre><code>wget http://www.cibiv.at/~philipp_/files/ngm-testseq.tgz
 tar xvzf ngm-testseq.tgz
-docker run -m 8g -v $(pwd):/data -ti philres/nextgenmap ngm -r /data/dh10b_ecoli.fasta -1 /data/dh10b_ecoli.fasta_1.fastq -2 /data/dh10b_ecoli.fasta_2.fastq -o /data/dh10b_ecoli.fasta_mapped_ngm.sam
-</pre>
+docker run -m 8g -v $(pwd):/data -ti philres/nextgenmap ngm -r /data/dh10b_ecoli.fasta -1 /data/dh10b_ecoli.fasta_1.fastq -2 /data/dh10b_ecoli.fasta_2.fastq -o /data/dh10b_ecoli.fasta_mapped_ngm.sam</code></pre>
 
 *_Please note, that docker support is still experimental. If you notice any problems, please let us know!_*
 
