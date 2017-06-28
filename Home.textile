@@ -39,7 +39,7 @@ ngm -r reference-sequence.fa
 
 h2. Download
 
-Current release: 0.5.2 ("tar":https://github.com/Cibiv/NextGenMap/archive/v0.5.2.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/v0.5.2.zip)
+Current release: "see here":https://github.com/Cibiv/NextGenMap/releases
 Older releases: "see here":http://github.com/Cibiv/NextGenMap/releases
 <!--If you experience problems with the current release please try switching back to version 0.4.4 ("tar":https://github.com/Cibiv/NextGenMap/archive/0.4.4.tar.gz, "zip":https://github.com/Cibiv/NextGenMap/archive/0.4.4.zip)-->
 
